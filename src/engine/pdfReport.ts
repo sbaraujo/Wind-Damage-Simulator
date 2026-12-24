@@ -720,91 +720,68 @@ export async function exportUserManualPdf(): Promise<void> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const nowStr = new Date().toLocaleDateString('pt-BR');
 
-  const [imgWind, imgRough, imgDmg, imgUsb] = await Promise.all([
-    loadImageAsDataUrl('/src/assets/images/manual_wind_pressure_zones_1798106360877.jpg'),
+  const [imgPipe, imgVec, imgDsm, imgProb, imgRough, imgUsb] = await Promise.all([
+    loadImageAsDataUrl('/src/assets/images/v2_validation_pipeline_1798107520404.jpg'),
+    loadImageAsDataUrl('/src/assets/images/v2_vector_equilibrium_3d_1798107518341.jpg'),
+    loadImageAsDataUrl('/src/assets/images/v2_matrix_frame_dsm_1798107518580.jpg'),
+    loadImageAsDataUrl('/src/assets/images/v2_gumbel_montecarlo_1798107519063.jpg'),
     loadImageAsDataUrl('/src/assets/images/manual_nbr6123_roughness_1798106360445.jpg'),
-    loadImageAsDataUrl('/src/assets/images/manual_damage_mechanisms_1798106359876.jpg'),
     loadImageAsDataUrl('/src/assets/images/manual_offline_pendrive_1798106361394.jpg'),
   ]);
 
-  // CAPA DO MANUAL
+  // CAPA DO MANUAL V2.0
   doc.setFillColor(5, 11, 23);
   doc.rect(0, 0, 210, 297, 'F');
   doc.setFillColor(14, 165, 233);
   doc.rect(0, 0, 210, 4, 'F');
   doc.setFillColor(249, 115, 22);
-  doc.rect(14, 42, 42, 3.5, 'F');
+  doc.rect(14, 38, 42, 3.5, 'F');
 
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(30);
-  doc.text('SYGMA', 14, 62);
+  doc.setFontSize(28);
+  doc.text('SYGMA', 14, 58);
   doc.setTextColor(249, 115, 22);
-  doc.text('WIND DAMAGE', 58, 62);
+  doc.text('WIND DAMAGE AI', 56, 58);
 
   doc.setTextColor(56, 189, 248);
-  doc.setFontSize(11);
+  doc.setFontSize(10.5);
   doc.setFont('helvetica', 'normal');
-  doc.text('MANUAL TÉCNICO E OPERACIONAL DO USUÁRIO — EDIÇÃO ILUSTRADA', 14, 72);
+  doc.text('MANUAL TÉCNICO ULTRADETALHADO — REENGENHARIA VERSÃO 2.0 (2.0-A A 2.0-D)', 14, 68);
 
   doc.setTextColor(241, 245, 249);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
-  doc.text('Guia Completo de Operação,\nEngenharia de Vento (NBR 6123),\nSimulação 3D e Uso Offline / Pendrive', 14, 102);
+  doc.setFontSize(20);
+  doc.text('Motor Matemático, Análise Matricial,\nConfiabilidade (Gumbel / Monte Carlo)\ne Homologação Integral', 14, 98);
 
-  if (imgWind) {
-    doc.addImage(imgWind, 'JPEG', 14, 146, 182, 102);
+  if (imgPipe) {
+    doc.addImage(imgPipe, 'JPEG', 14, 140, 182, 102);
   }
 
   doc.setFontSize(9);
+  doc.setTextColor(251, 191, 36);
+  doc.text('ESTADO: NÍVEL 1 — ESTIMATIVA (NÃO LIBERADO PARA DIMENSIONAMENTO PROFISSIONAL DEFINITIVO)', 14, 260);
   doc.setTextColor(148, 163, 184);
-  doc.text(`Versão 2.0  |  Referência Normativa: ABNT NBR 6123:2023  |  Gerado em ${nowStr}`, 14, 272);
-  doc.text('SYGMA Engenharia e Tecnologia — Engenharia a favor da vida', 14, 279);
-
-  // SUMÁRIO
-  doc.addPage();
-  drawPageHeader(doc, 'Sumário do Manual', 'SYGMA Wind Damage v2.0');
-  doc.setTextColor(15, 23, 42);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
-  doc.text('Sumário Geral', 14, 32);
-
-  autoTable(doc, {
-    startY: 38,
-    theme: 'striped',
-    headStyles: { fillColor: [7, 16, 32], fontSize: 9 },
-    bodyStyles: { fontSize: 9 },
-    head: [['Cap.', 'Título', 'Conteúdo Principal']],
-    body: [
-      ['1', 'Visão Geral e Arquitetura', 'Objetivo, módulos, fluxo de trabalho e limites do motor preliminar.'],
-      ['2', 'Cadastro de Imóveis e Analistas', 'CRUD completo de analistas, geometria, aberturas (Cpi) e conservação.'],
-      ['3', 'Georreferenciamento e Rugosidades', 'Mapa real do Brasil (27 UFs), coordenadas e categorias I a V (NBR 6123).'],
-      ['4', 'Motor Meteorológico e CSV', 'Open-Meteo, histórico ERA5 e importação de estações INMET/BDMEP.'],
-      ['5', 'Biblioteca e Simulação Dinâmica 3D', 'Modelos paramétricos, partículas de vento, rajadas e controle de velocidade.'],
-      ['6', 'Cálculos ABNT NBR 6123:2023', 'V0, S1, S2, S3, Vk, pressão dinâmica q, Cpe/Cpi e envoltória 16 direções.'],
-      ['7', 'Análise Estrutural e Estados D0–D6', 'Solvers OpenSees/CalculiX/OpenFOAM, mecanismos de falha e classificação.'],
-      ['8', 'Relatórios PDF e Impressão', 'PDF completo/executivo com gráficos vetoriais, CSV, JSON e impressão.'],
-      ['9', 'Operação Offline e Cópia em Pendrive', 'PWA, Service Worker, backup JSON e inicializadores Windows/Linux/Mac.'],
-    ],
-  });
+  doc.text(`Versão 2.0.0-alpha  |  Referência: ABNT NBR 6123 / Matriz de Validação CSV  |  Gerado em ${nowStr}`, 14, 270);
+  doc.text('SYGMA AIS — Engenharia a favor da vida', 14, 277);
 
   const writeSection = (title: string, paragraphs: string[], image?: { data: string | null; caption: string; h?: number }) => {
     doc.addPage();
-    drawPageHeader(doc, title, 'Manual do Usuário');
+    drawPageHeader(doc, title, 'Manual Técnico v2.0');
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
+    doc.setFontSize(13.5);
     doc.text(title, 14, 30);
 
     let y = 39;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.6);
+    doc.setFontSize(9.5);
     doc.setTextColor(30, 41, 59);
     paragraphs.forEach((p) => {
       const lines = doc.splitTextToSize(p, 182);
       if (y + lines.length * 4.8 > 270) {
         doc.addPage();
-        drawPageHeader(doc, title, 'Manual do Usuário (cont.)');
+        drawPageHeader(doc, title, 'Manual Técnico v2.0 (cont.)');
         y = 28;
       }
       doc.text(lines, 14, y);
@@ -812,10 +789,10 @@ export async function exportUserManualPdf(): Promise<void> {
     });
 
     if (image?.data) {
-      const ih = image.h ?? 96;
-      if (y + ih + 12 > 280) {
+      const ih = image.h ?? 98;
+      if (y + ih + 14 > 280) {
         doc.addPage();
-        drawPageHeader(doc, title, 'Ilustração Técnica');
+        drawPageHeader(doc, title, 'Diagrama Técnico');
         y = 28;
       }
       doc.addImage(image.data, 'JPEG', 14, y + 2, 182, ih);
@@ -826,63 +803,53 @@ export async function exportUserManualPdf(): Promise<void> {
     }
   };
 
-  writeSection('Cap. 1–2 — Visão Geral, Imóveis e Analistas', [
-    'O SYGMA Wind Damage é uma plataforma de engenharia voltada à análise preliminar de ações de vento extremo e consequências estruturais em edificações e galpões industriais, baseada na ABNT NBR 6123:2023.',
-    'Fluxo recomendado de trabalho: (1) Cadastre o analista responsável em "Analistas de Consequências", informando CREA, UF e perfil técnico. É possível cadastrar, editar, ativar e excluir analistas (o sistema impede excluir o último analista ativo). (2) Cadastre o imóvel em "Cadastro de Imóveis" com dimensões, pé-direito, inclinação da cobertura e estado de conservação.',
-    'Atenção à configuração de aberturas: portões e docas abertos a barlavento podem gerar sobrepressão interna elevada (Cpi até +0,70 ou +0,80), somando-se criticamente à sucção externa na cobertura.',
-  ]);
-
   writeSection(
-    'Cap. 3–4 — Georreferenciamento, Mapa e Rugosidade (I–V)',
+    '2.0-A — Motor Matemático, Unidades, Cpe/Cpi e Equilíbrio Vetorial',
     [
-      'Na tela de entrada (Dashboard), o mapa do Brasil exibe os contornos geográficos reais das 27 unidades federativas (armazenados offline no próprio aplicativo), permitindo visualizar rapidamente a velocidade básica de referência V0 (m/s) por estado.',
-      'Na aba Georreferenciamento, selecione as coordenadas latitude/longitude via mapa interativo e configure a rugosidade do terreno por setor direcional (I a V conforme NBR 6123). Em "Meteorologia", consulte dados horários Open-Meteo/ERA5 ou importe planilhas CSV de estações INMET/BDMEP.',
+      'A Entrega 2.0-A centraliza todas as conversões dimensionais SI (km/h <-> m/s, Pa <-> kPa <-> MPa <-> GPa, N <-> kN <-> tf, normalização angular [0,360)), bloqueia entradas impossíveis (Vk <= 0, rho <= 0, soma de aberturas > área da fachada) e substitui o hash FNV-1a por SHA-256 síncrono offline.',
+      'A composição de forças deixa de usar soma de módulos e passa a integrar vetorialmente F = soma(p_i * A_i * n_i) e M = soma(r_i x F_i) em sistema destro (X=largura, Y=comprimento, Z=altura), verificando resíduo numérico |soma F + R_base| <= 1e-6 N e |soma M + M_base| <= 1e-6 N.m.',
+      'Os 9 cenários independentes de Cpi (fechada +, fechada -, permeável, aberturas dominantes barlavento/sotavento/lateral, portões abertos, ruptura fachada e ruptura cobertura) são avaliados separadamente e marcados como pendentes de conferência em edição oficial da ABNT NBR 6123 (NBR-09).',
     ],
-    {
-      data: imgRough,
-      caption: 'Figura 1 — Categorias de rugosidade do terreno (I a V) conforme ABNT NBR 6123 e perfil vertical da velocidade do vento.',
-      h: 98,
-    }
+    { data: imgVec, caption: 'Figura 1 — Integração vetorial de pressões e momentos sobre as faces reais do galpão (Entrega 2.0-A).' }
   );
 
   writeSection(
-    'Cap. 5–6 — Biblioteca, Simulação 3D e Cálculos NBR 6123',
+    '2.0-A — Georreferenciamento, Mapa Real e Rugosidades I–V',
     [
-      'A Biblioteca de Estruturas fornece modelos paramétricos (galpão duas águas, CD logístico, pré-moldado, supermercado, etc.). Ao aplicar um modelo, a geometria 3D é atualizada e a simulação direcional é recalculada automaticamente.',
-      'Na Modelagem 3D, a simulação dinâmica exibe partículas de fluxo de vento desviadas sobre a cobertura, variação harmônica de rajadas e oscilação elástica estrutural proporcional à velocidade Vk. Use os controles Play/Pausa, velocidade (0,5× / 1× / 2×) e direção do vento no painel inferior.',
-      'Equações fundamentais aplicadas: Vk = V0 × S1 × S2 × S3  |  q = 0,5 × ρ × Vk²  |  p = q × (Cpe − Cpi). O motor varre automaticamente todas as 16 direções cardeais e colaterais para identificar a envoltória crítica.',
+      'O mapa do Brasil no Dashboard utiliza polígonos geográficos simplificados das 27 unidades federativas embarcados offline (72 KB). Os valores estaduais servem apenas como triagem visual e não substituem a leitura oficial das isopletas para o município do projeto.',
+      'O fator S2 = b * Fr * (z / 10)^p é avaliado para cada setor direcional com altura mínima z >= 5 m.',
     ],
-    {
-      data: imgWind,
-      caption: 'Figura 2 — Zonas de sobrepressão a barlavento (laranja) e sucção aerodinâmica na cobertura e sotavento (ciano).',
-      h: 98,
-    }
+    { data: imgRough, caption: 'Figura 2 — Categorias de rugosidade do terreno I a V e perfil vertical de vento (ABNT NBR 6123).' }
   );
 
   writeSection(
-    'Cap. 7 — Análise Estrutural, Solvers e Escala D0–D6',
+    '2.0-B — Solver Matricial DSM 2D, Seções Reais e Fundações',
     [
-      'O motor interno executa verificações analíticas preliminares (pórticos, terças, ligações, tombamento e deslocamento). Para análises avançadas FEM/CFD não lineares, a aba Análise Estrutural gera arquivos de integração prontos para OpenSees, CalculiX e OpenFOAM.',
-      'Escala Preliminar de Danos SYGMA: D0 (Sem dano), D1 (Dano superficial), D2 (Dano leve), D3 (Dano moderado/severo localizado), D4 (Dano severo em elementos secundários/vedações), D5 (Dano estrutural grave), D6 (Colapso iminente/generalizado).',
+      'A Entrega 2.0-B adiciona o banco de seções reais verificáveis em SI (perfis W, HP, Ue, Tubulares, Concreto retangular e Madeira com A, Ix, Iy, Wx, Wy e origem documentada) e função de seção residual para avaliar corrosão medida sem dupla penalização.',
+      'O solver matricial de Rigidez Direta (DSM) resolve pórticos planos Euler-Bernoulli (3 graus de liberdade por nó: u, v, theta) via eliminação gaussiana com pivotamento parcial, retornando deslocamentos, reações, esforços internos (N, V, M) e verificação independente de equilíbrio global.',
+      'Fundações: o módulo separa explicitamente resultado estrutural preliminar, equilíbrio global e capacidade geotécnica. Sem dados geotécnicos reais (SPT, sigma_adm, gamma_s), o status geotécnico é reportado como DADOS INSUFICIENTES.',
     ],
-    {
-      data: imgDmg,
-      caption: 'Figura 3 — Mecanismos progressivos de falha por vento extremo em galpões metálicos: telhas, terças, ligações e ancoragens.',
-      h: 98,
-    }
+    { data: imgDsm, caption: 'Figura 3 — Esquema do Método da Rigidez Direta (DSM) 2D e seção metálica W real (Entrega 2.0-B).' }
   );
 
   writeSection(
-    'Cap. 8–9 — Relatórios PDF, Modo Offline e Pendrive',
+    '2.0-C — Confiabilidade: Gumbel, Monte Carlo / LHS e Solvers',
     [
-      'Na aba Relatórios Técnicos você pode emitir PDF Completo (com gráficos vetoriais de pressão, envoltória de 16 direções e curva de retorno), PDF Executivo, imprimir diretamente (Ctrl+P com layout limpo para papel) ou exportar CSV/JSON para auditoria.',
-      'Todos os dados são salvos automaticamente offline no navegador (localStorage + cache Service Worker/PWA). Para levar o sistema em um pendrive: (1) Vá em Configurações → Pacote Portátil para Pendrive; (2) Baixe o backup JSON e os scripts INICIAR_SYGMA_WINDOWS.bat / iniciar_sygma_linux_mac.sh / LEIAME_PENDRIVE.txt; (3) Após rodar "npm run build", copie a pasta dist/ junto aos scripts para o pendrive e restaure o backup JSON em qualquer computador.',
+      'A Entrega 2.0-C reconstrói o motor probabilístico sobre a função de estado limite g(X) = R(X) - S(X) (falha em g <= 0), utilizando PRNG determinístico Mulberry32 com semente (seed) configurável para reprodutibilidade exata (PROB-MC-01).',
+      'Foram eliminados todos os percentuais de sensibilidade fixos da versão 1.0: agora a contribuição relativa de cada variável (V, S2, Cpi, R) é calculada dinamicamente por correlação linear de Pearson (R^2) diretamente sobre as amostras geradas.',
+      'O ajuste Gumbel suporta Método dos Momentos e L-Momentos, calcula bandas de confiança de 95% e emite alerta automático quando n < 10 ou n < 20 anos. Os adaptadores OpenSees, CalculiX e OpenFOAM geram arquivos reais, mas permanecem explicitamente como PENDENTE — EXECUÇÃO.',
     ],
-    {
-      data: imgUsb,
-      caption: 'Figura 4 — Execução portátil offline do SYGMA Wind Damage a partir de pendrive em campo sem conexão com a internet.',
-      h: 98,
-    }
+    { data: imgProb, caption: 'Figura 4 — Diagrama conceitual do estado limite g(X) = R(X) - S(X) e distribuição Gumbel (Entrega 2.0-C).' }
+  );
+
+  writeSection(
+    '2.0-D — Homologação, Matriz CSV (72 Casos) e Uso em Pendrive',
+    [
+      'A função runCompleteEngineeringAudit() executa automaticamente todos os 55 benchmarks computacionais da matriz anexa (MAT-Q, UNI, AERO-P, VET-F/S/M, EST-UDL/CAN/AX/EUL, PROB-N, STAT-G, VAL-GEO/UNIT/ANG, PROB-MC) e mantém explicitamente como PENDENTE os 10 casos NBR-01..10 e os 7 casos FEM/CFD externos.',
+      'Enquanto qualquer item obrigatório permanecer pendente, a trava de maturidade mantém a plataforma em NÍVEL 1 — ESTIMATIVA e bloqueia a liberação para dimensionamento profissional definitivo.',
+      'Operação Offline e Pendrive: execute "npm run build", copie a pasta dist/ para o pendrive junto com INICIAR_SYGMA_WINDOWS.bat, iniciar_sygma_linux_mac.sh, LEIAME_PENDRIVE.txt e o arquivo JSON de backup exportado na aba Configurações.',
+    ],
+    { data: imgUsb, caption: 'Figura 5 — Operação offline portátil via pendrive USB e restauração de backup JSON.' }
   );
 
   const totalPages = doc.getNumberOfPages();
@@ -893,7 +860,7 @@ export async function exportUserManualPdf(): Promise<void> {
     doc.line(14, 284, 196, 284);
     doc.setFontSize(7.6);
     doc.setTextColor(100, 116, 139);
-    doc.text('SYGMA Wind Damage — Manual Técnico do Usuário', 14, 289.5);
+    doc.text('SYGMA Wind Damage AI v2.0 — Manual Técnico Ultradetalhado', 14, 289.5);
     doc.text(`Página ${p} de ${totalPages}`, 196, 289.5, { align: 'right' });
   }
 

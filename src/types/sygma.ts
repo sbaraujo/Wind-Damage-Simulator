@@ -17,6 +17,7 @@ export type NavSection =
   | 'relatorios'
   | 'eventos'
   | 'manual'
+  | 'validacao'
   | 'configuracoes'
   | 'auditoria';
 

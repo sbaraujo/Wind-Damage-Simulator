@@ -29,6 +29,7 @@ import { RelatoriosView } from './views/RelatoriosView';
 import { EventosView } from './views/EventosView';
 import { ConfigAuditoriaView } from './views/ConfigAuditoriaView';
 import { ManualView } from './views/ManualView';
+import { ValidacaoAuditoriaView } from './views/ValidacaoAuditoriaView';
 import { NewAnalysisWizard } from './views/NewAnalysisWizard';
 import { useOnlineStatus } from './hooks/usePWA';
 
@@ -361,6 +362,9 @@ export default function App() {
             />
           )}
           {section === 'eventos' && <EventosView events={state.events} onAddEvent={handleAddEvent} />}
+          {section === 'validacao' && (
+            <ValidacaoAuditoriaView activeProperty={activeProperty} latestSimulation={latestSimulation} />
+          )}
           {section === 'manual' && <ManualView />}
           {(section === 'configuracoes' || section === 'auditoria') && (
             <ConfigAuditoriaView

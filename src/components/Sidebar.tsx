@@ -20,6 +20,7 @@ import {
   Settings,
   ClipboardList,
   BookOpen,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import { NavSection } from '../types/sygma';
@@ -49,7 +50,8 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: 'mapas', label: 'Mapas de Risco', icon: Map },
   { id: 'relatorios', label: 'Relatórios Técnicos', icon: FileText },
   { id: 'eventos', label: 'Banco de Eventos', icon: Database },
-  { id: 'manual', label: 'Manual do Usuário', icon: BookOpen },
+  { id: 'validacao', label: 'Validação e Homologação', icon: ShieldCheck },
+  { id: 'manual', label: 'Manual do Usuário v2.0', icon: BookOpen },
   { id: 'configuracoes', label: 'Configurações', icon: Settings },
   { id: 'auditoria', label: 'Auditoria do Sistema', icon: ClipboardList },
 ];

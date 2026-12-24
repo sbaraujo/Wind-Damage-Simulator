@@ -1,0 +1,1284 @@
+# PROMPT-MESTRE — SYGMA WIND DAMAGE AI
+## VERSÃO 2.0 — REENGENHARIA MATEMÁTICA, NORMATIVA, ESTRUTURAL, PROBABILÍSTICA E VALIDAÇÃO INTEGRAL
+
+**DESENVOLVEDOR:** SYGMA AIS — Artificial Intelligence Systems  
+**APLICAÇÃO:** SYGMA WIND DAMAGE AI  
+**OBJETIVO:** Transformar o aplicativo existente em uma plataforma profissional de análise, cálculo, avaliação de vulnerabilidade, previsão de danos e confiabilidade estrutural de edificações submetidas às ações do vento.
+
+---
+
+# 1. INSTRUÇÃO FUNDAMENTAL
+
+Você deverá trabalhar diretamente sobre o código-fonte do aplicativo SYGMA WIND DAMAGE AI fornecido como projeto de referência.
+
+NÃO desenvolver outro aplicativo independente.
+
+NÃO remover funcionalidades existentes que estejam corretas.
+
+NÃO substituir módulos funcionais por demonstrações visuais.
+
+NÃO criar resultados fictícios.
+
+NÃO utilizar fórmulas aproximadas apresentadas como cálculos normativos.
+
+NÃO declarar que um solver foi executado quando apenas foi produzido um arquivo de entrada.
+
+NÃO apresentar resultados de engenharia sem demonstrar as fórmulas, os parâmetros e as hipóteses utilizados.
+
+Sua missão é realizar uma REENGENHARIA COMPLETA DO MOTOR MATEMÁTICO E ESTRUTURAL, preservando a identidade visual e as funcionalidades existentes, corrigindo todos os problemas identificados e implementando as funções técnicas ausentes.
+
+O resultado deverá ser uma plataforma integrada, funcional, auditável, reproduzível e submetida a testes de validação independentes.
+
+A prioridade absoluta é a confiabilidade dos cálculos.
+
+# 2. ARQUITETURA GERAL
+
+Organizar o sistema em motores independentes e integrados:
+
+1. Motor normativo de engenharia do vento.
+2. Motor aerodinâmico de pressões externas e internas.
+3. Motor de cálculo das ações globais.
+4. Motor de análise estrutural.
+5. Motor de verificação dos elementos.
+6. Motor de estabilidade e fundações.
+7. Motor meteorológico e estatístico.
+8. Motor probabilístico e confiabilidade.
+9. Motor de fragilidade e mecanismos de dano.
+10. Motor de consequências humanas, físicas e econômicas.
+11. Motor de modelagem tridimensional.
+12. Motor FEM.
+13. Motor CFD.
+14. Motor de auditoria e rastreabilidade.
+15. Motor de relatórios técnicos.
+
+Cada motor deverá possuir:
+- Identificação.
+- Versão.
+- Entradas.
+- Saídas.
+- Unidades.
+- Fórmulas.
+- Referências.
+- Hipóteses.
+- Limitações.
+- Testes unitários.
+- Testes de integração.
+- Estado de validação.
+
+Todos deverão compartilhar uma estrutura centralizada de dados, sem duplicação inconsistente de parâmetros.
+
+# 3. MOTOR NORMATIVO — ABNT NBR 6123
+
+Implementar integralmente o procedimento aplicável da edição vigente da ABNT NBR 6123.
+
+Criar uma base normativa estruturada, versionada e protegida contra alterações acidentais.
+
+Não reproduzir tabelas de maneira aproximada ou por interpretação livre.
+
+Os parâmetros normativos deverão ser inseridos e conferidos a partir de documentação oficial autorizada.
+
+## 3.1 Velocidade básica V0
+
+Implementar:
+- Consulta georreferenciada.
+- Identificação das isopletas.
+- Interpolação espacial somente quando autorizada e tecnicamente fundamentada.
+- Registro da coordenada.
+- Identificação da origem do valor.
+- Histórico de alteração.
+- Validação de compatibilidade regional.
+
+Não utilizar automaticamente valores médios estaduais ou valores das capitais para representar qualquer município.
+
+Permitir:
+- Seleção geográfica.
+- Entrada manual documentada.
+- Importação de dados oficiais.
+- Comparação entre valor normativo e valor meteorológico observado.
+
+## 3.2 Fator S1
+
+Implementar módulo de determinação topográfica.
+
+Considerar:
+- Terreno plano.
+- Morros.
+- Taludes.
+- Escarpas.
+- Vales.
+- Altura da edificação.
+- Altura do terreno.
+- Inclinação.
+- Posição da construção.
+- Direção do vento.
+
+Criar interface de perfil topográfico com possibilidade de desenho, importação e identificação de parâmetros.
+
+Não aceitar S1 arbitrário sem registrar sua origem.
+
+## 3.3 Fator S2
+
+Revisar integralmente a tabela interna existente.
+
+Implementar os parâmetros normativos correspondentes à categoria de rugosidade e classe dimensional.
+
+Calcular:
+
+S2 = b × Fr × (z/10)^p
+
+Respeitar:
+- Altura de referência.
+- Altura mínima normativa.
+- Categoria de rugosidade.
+- Classe da edificação.
+- Condições direcionais.
+- Extensão do terreno a montante.
+- Obstáculos e entorno.
+
+Permitir cálculo setorial para as 16 direções.
+
+Gerar gráficos de perfil vertical de velocidade e pressão.
+
+## 3.4 Fator S3
+
+Implementar a seleção correta do grupo estatístico da edificação.
+
+Validar automaticamente a correspondência entre:
+- Grupo selecionado.
+- Uso.
+- Ocupação.
+- Consequências da ruína.
+- Valor do fator.
+
+Não permitir que o usuário selecione um grupo e utilize silenciosamente outro valor.
+
+## 3.5 Controle normativo
+
+Criar um painel de compatibilidade normativa mostrando:
+
+- Parâmetro.
+- Valor.
+- Unidade.
+- Origem.
+- Referência normativa.
+- Edição.
+- Tabela ou seção.
+- Status de conferência.
+- Data de atualização.
+
+Nenhum parâmetro não verificado deverá ser apresentado como definitivamente normativo.
+
+# 4. MOTOR AERODINÂMICO — CPE E CPI
+
+Esta etapa deverá substituir completamente as aproximações atuais de coeficientes de pressão.
+
+## 4.1 Coeficientes externos Cpe
+
+Implementar a metodologia normativa para:
+
+- Edificações retangulares.
+- Galpões de uma água.
+- Galpões de duas águas.
+- Coberturas planas.
+- Coberturas inclinadas.
+- Coberturas em arco.
+- Coberturas shed.
+- Treliças e coberturas independentes.
+- Edificações industriais.
+- Edificações de grande altura.
+- Estruturas abertas e parcialmente fechadas.
+
+Calcular coeficientes para:
+- Fachada de barlavento.
+- Fachada de sotavento.
+- Fachadas laterais.
+- Cobertura.
+- Cumeeira.
+- Beirais.
+- Bordas.
+- Cantos.
+- Zonas locais.
+
+Diferenciar:
+- Coeficientes globais.
+- Coeficientes locais.
+- Áreas de influência.
+- Coeficientes para componentes e revestimentos.
+
+Não utilizar coeficientes genéricos constantes quando a norma exigir classificação geométrica específica.
+
+## 4.2 Direção do vento
+
+Implementar transformação entre:
+- Norte geográfico.
+- Azimute da edificação.
+- Direção meteorológica de origem.
+- Direção relativa à fachada.
+- Direção relativa à cobertura.
+
+Realizar cálculos para as 16 direções e permitir refinamento angular para intervalos menores, inclusive análise contínua de 0° a 360°.
+
+O refinamento deverá identificar máximos locais e casos críticos sem substituir indevidamente as direções e hipóteses normativas.
+
+## 4.3 Pressão interna Cpi
+
+Reconstruir o módulo de pressão interna.
+
+Considerar:
+- Número de aberturas.
+- Área de cada abertura.
+- Permeabilidade.
+- Fachada.
+- Orientação.
+- Estado aberto.
+- Estado fechado.
+- Estado parcialmente aberto.
+- Ruptura de fechamento.
+- Aberturas dominantes.
+- Aberturas na cobertura.
+- Cenários acidentais.
+
+Determinar Cpi segundo os critérios normativos aplicáveis.
+
+Criar cenários independentes para:
+1. Edificação fechada.
+2. Edificação permeável.
+3. Abertura dominante a barlavento.
+4. Abertura dominante a sotavento.
+5. Abertura dominante lateral.
+6. Portões abertos.
+7. Ruptura de fachada.
+8. Ruptura de cobertura.
+9. Situação operacional desfavorável.
+
+Não atribuir Cpi fixo automaticamente a todas essas situações.
+
+## 4.4 Pressão líquida
+
+Implementar:
+
+p = q × (Cpe - Cpi)
+
+Manter sinais e convenções consistentes.
+
+Preservar precisão numérica interna.
+
+Apresentar:
+- Pressão externa.
+- Pressão interna.
+- Pressão líquida.
+- Sucção.
+- Sobrepressão.
+- Área de influência.
+- Força resultante.
+- Zona normativa.
+
+Gerar mapas de pressão coloridos no modelo tridimensional.
+
+# 5. MOTOR DE COMPOSIÇÃO VETORIAL E EQUILÍBRIO
+
+Eliminar a atual composição simplificada de forças por subtração de superfícies predeterminadas.
+
+Implementar integração vetorial de todas as pressões.
+
+Para cada superfície, determinar:
+- Geometria.
+- Área.
+- Centroide.
+- Vetor normal.
+- Pressão.
+- Direção.
+- Força resultante.
+- Momento em relação à origem.
+
+Calcular:
+
+F = Σ(pᵢ × Aᵢ × nᵢ)
+
+Calcular os componentes:
+
+Fx, Fy, Fz
+
+Calcular os momentos:
+
+Mx, My, Mz
+
+Verificar equilíbrio de forças e momentos.
+
+Implementar:
+- Resultantes globais.
+- Cortantes.
+- Momentos fletores.
+- Torção.
+- Forças de levantamento.
+- Reações de apoio.
+
+A integração das pressões deverá considerar corretamente as superfícies inclinadas e as respectivas áreas reais.
+
+Criar teste automático de equilíbrio global.
+
+A soma das forças externas deverá corresponder às reações e às resultantes estruturais, dentro da tolerância numérica estabelecida.
+
+# 6. MOTOR DE MODELAGEM E ANÁLISE ESTRUTURAL
+
+Esta etapa deverá transformar o atual modelo de estimativa em um sistema de análise estrutural efetivo.
+
+## 6.1 Modelagem geométrica
+
+Permitir:
+- Pórticos bidimensionais.
+- Pórticos tridimensionais.
+- Treliças.
+- Galpões industriais.
+- Edificações pré-moldadas.
+- Estruturas mistas.
+- Estruturas espaciais.
+- Coberturas independentes.
+- Estruturas de madeira.
+
+Permitir edição de:
+- Nós.
+- Barras.
+- Elementos.
+- Apoios.
+- Ligações.
+- Contraventamentos.
+- Seções.
+- Materiais.
+- Excentricidades.
+- Comprimentos.
+- Condições de contorno.
+
+## 6.2 Banco de seções
+
+Criar banco de dados de perfis reais:
+
+- W.
+- HP.
+- I.
+- U.
+- Ue.
+- Cantoneiras.
+- Tubulares.
+- Perfis soldados.
+- Perfis compostos.
+- Seções de concreto.
+- Seções de madeira.
+
+Cada seção deverá conter propriedades geométricas verificáveis.
+
+Não utilizar resistência genérica baseada somente na largura do edifício ou no nome textual do perfil.
+
+Permitir importação de propriedades de seções e validação de sua origem.
+
+## 6.3 Método matricial de rigidez
+
+Implementar o método da rigidez direta.
+
+Criar:
+- Matriz local.
+- Matriz de transformação.
+- Matriz global.
+- Condições de contorno.
+- Vetor de cargas.
+- Solução dos deslocamentos.
+- Reações.
+- Esforços internos.
+
+Para elementos de pórtico, considerar os graus de liberdade adequados.
+
+Implementar análise de:
+- Estruturas planas.
+- Estruturas espaciais.
+- Treliças.
+- Pórticos.
+- Vigas contínuas.
+
+## 6.4 Análise não linear
+
+Implementar progressivamente:
+
+- P-Delta.
+- Grandes deslocamentos, quando aplicável.
+- Não linearidade material.
+- Imperfeições geométricas.
+- Plasticidade.
+- Flambagem.
+- Análise de estabilidade.
+- Análise incremental de cargas.
+
+Implementar controle de convergência e identificação de instabilidade numérica.
+
+Não apresentar resultados de análises não lineares quando o algoritmo não tiver convergido.
+
+## 6.5 Diagramas estruturais
+
+Gerar:
+- Esforço normal N.
+- Cortante V.
+- Momento M.
+- Torção T.
+- Deslocamentos.
+- Reações.
+- Tensões.
+- Deformações.
+- Índices de utilização.
+
+Apresentar os diagramas diretamente sobre o modelo 3D.
+
+# 7. MOTOR DE VERIFICAÇÃO DOS ELEMENTOS
+
+Implementar as verificações de acordo com o material, a tipologia, as normas e os estados limites aplicáveis.
+
+## 7.1 Aço
+
+Implementar:
+- Tração.
+- Compressão.
+- Flexão.
+- Flexocompressão.
+- Flexotração.
+- Cisalhamento.
+- Torção.
+- Flambagem local.
+- Flambagem global.
+- Flambagem lateral com torção.
+- Interação entre esforços.
+- Ligações.
+- Parafusos.
+- Soldas.
+- Chapas de base.
+
+## 7.2 Concreto
+
+Implementar:
+- Compressão.
+- Flexão.
+- Flexocompressão.
+- Cisalhamento.
+- Punção.
+- Fissuração.
+- Deformação.
+- Ancoragens.
+- Ligações pré-moldadas.
+
+Não utilizar propriedades de escoamento de aço para caracterizar resistência de concreto.
+
+## 7.3 Madeira
+
+Implementar:
+- Tração paralela e perpendicular.
+- Compressão.
+- Flexão.
+- Cisalhamento.
+- Instabilidade.
+- Ligações.
+- Durabilidade.
+
+## 7.4 Telhas e revestimentos
+
+Implementar:
+- Resistência a sucção.
+- Arrancamento.
+- Deformação.
+- Ruptura.
+- Resistência de fixações.
+- Resistência das terças.
+- Efeito de borda.
+- Efeito de canto.
+- Pressão local.
+
+Criar banco de produtos e fichas técnicas dos fabricantes.
+
+## 7.5 Degradação
+
+Eliminar os fatores genéricos de corrosão aplicados automaticamente.
+
+Implementar avaliação baseada em:
+- Seção original.
+- Seção residual.
+- Espessura residual.
+- Perda de material.
+- Deterioração.
+- Danos.
+- Estado de ligações.
+- Evidências de inspeção.
+
+Evitar dupla aplicação de fatores de redução.
+
+# 8. ESTABILIDADE GLOBAL E FUNDAÇÕES
+
+Reconstruir os cálculos de:
+
+- Tombamento.
+- Deslizamento.
+- Levantamento.
+- Compressão do solo.
+- Tensões de contato.
+- Excentricidade.
+- Capacidade de carga.
+- Estabilidade de fundações.
+- Arrancamento de ancoragens.
+- Resistência de estacas.
+- Reações de apoio.
+
+Solicitar parâmetros geotécnicos reais.
+
+Permitir:
+- Sapatas.
+- Blocos.
+- Radier.
+- Tubulões.
+- Estacas.
+
+Não atribuir capacidade de fundação a partir somente de profundidade ou peso estimado.
+
+Apresentar separadamente:
+- Resultado estrutural.
+- Resultado geotécnico.
+- Resultado de equilíbrio.
+- Dados insuficientes.
+- Verificação não executada.
+
+# 9. MOTOR METEOROLÓGICO
+
+Aprimorar o módulo existente.
+
+Integrar:
+- Open-Meteo.
+- ERA5.
+- INMET/BDMEP.
+- NASA POWER.
+- CPTEC/INPE.
+- Importação de séries meteorológicas.
+
+Distinguir rigorosamente dados observados, reanalisados, previstos e importados.
+
+Criar:
+- Rosa dos ventos.
+- Distribuição de velocidades.
+- Distribuição de rajadas.
+- Máximos anuais.
+- Sazonalidade.
+- Séries históricas.
+- Tendências.
+- Períodos de retorno.
+
+Criar um processo de validação dos CSV importados com identificação de:
+- Unidade.
+- Duplicidade.
+- Dados ausentes.
+- Valores impossíveis.
+- Datas incorretas.
+- Direções inválidas.
+- Inconsistências entre médias e rajadas.
+
+Nunca converter automaticamente dados meteorológicos em dados normativos sem demonstrar a compatibilização.
+
+# 10. MOTOR ESTATÍSTICO E GUMBEL
+
+Reconstruir a análise de extremos.
+
+Implementar:
+- Distribuição Gumbel.
+- Máximos anuais.
+- Máximos por blocos, quando aplicável.
+- Método dos momentos.
+- Máxima verossimilhança.
+- L-momentos.
+- Testes de aderência.
+- Bootstrap.
+- Intervalos de confiança.
+- Testes de estacionariedade.
+- Análise de tendência.
+
+Não considerar quatro ou cinco anos de dados suficientes para extrapolações confiáveis de períodos de retorno elevados.
+
+Apresentar alertas sobre limitações da amostra.
+
+Diferenciar claramente:
+- Velocidade de referência normativa.
+- Velocidade estimada estatisticamente.
+- Velocidade observada.
+- Velocidade prevista.
+
+# 11. MOTOR PROBABILÍSTICO E MONTE CARLO
+
+Reconstruir integralmente o módulo probabilístico.
+
+Implementar função de estado limite:
+
+g(X) = R(X) - S(X)
+
+Falha quando:
+
+g(X) ≤ 0
+
+Calcular:
+- Probabilidade de falha.
+- Índice de confiabilidade.
+- Curvas de fragilidade.
+- Probabilidade condicional.
+- Probabilidade anual.
+- Incerteza.
+- Sensibilidade.
+
+Implementar:
+- Monte Carlo.
+- Latin Hypercube.
+- FORM.
+- SORM, quando tecnicamente suportado.
+- Bootstrap.
+- Distribuições normais.
+- Lognormais.
+- Weibull.
+- Gumbel.
+- Distribuições empíricas.
+
+Permitir correlações entre variáveis.
+
+Considerar variabilidade de:
+- Resistência.
+- Geometria.
+- Materiais.
+- Velocidade.
+- Pressões.
+- Rugosidade.
+- Aberturas.
+- Estado de conservação.
+- Fixações.
+
+Implementar análise por componente e por estrutura global.
+
+Criar gráficos:
+- Velocidade × probabilidade de falha.
+- Velocidade × probabilidade de dano.
+- Probabilidade acumulada.
+- Distribuição de resistência.
+- Distribuição de solicitação.
+- Índice de confiabilidade.
+- Sensibilidade.
+
+Não apresentar percentuais de sensibilidade fixos ou inventados.
+
+# 12. MOTOR DE FRAGILIDADE E MECANISMOS DE DANO
+
+Desenvolver uma classificação física dos mecanismos de dano.
+
+Identificar separadamente:
+
+D1 — Danos superficiais e não estruturais.
+
+D2 — Danos localizados em fechamentos, telhas e componentes secundários.
+
+D3 — Perda de elementos secundários e danos relevantes na cobertura.
+
+D4 — Instabilidade localizada e danos estruturais relevantes.
+
+D5 — Colapso parcial de componentes ou setores estruturais.
+
+D6 — Colapso global ou perda generalizada de estabilidade.
+
+Esses níveis deverão ser tratados como uma taxonomia própria do aplicativo, não como classificação normativa universal.
+
+Cada classe deverá estar vinculada a mecanismos de falha e critérios físicos verificáveis.
+
+Criar:
+- Mapas de vulnerabilidade.
+- Mapas de danos.
+- Zonas críticas.
+- Sequências de falha.
+- Probabilidade de progressão.
+- Estimativa de extensão dos danos.
+
+Não inferir colapso global apenas porque um índice de utilização ultrapassou um limiar arbitrário.
+
+# 13. CONSEQUÊNCIAS HUMANAS E ECONÔMICAS
+
+Aprimorar o módulo existente.
+
+Calcular:
+- Pessoas expostas.
+- Trabalhadores.
+- Visitantes.
+- Ocupação por horário.
+- Áreas atingidas.
+- Rotas de fuga.
+- Risco de destelhamento.
+- Queda de elementos.
+- Colapso parcial.
+- Interrupção operacional.
+- Perdas patrimoniais.
+- Perdas de equipamentos.
+- Perdas de estoque.
+- Perda de faturamento.
+- Tempo de recuperação.
+
+Separar:
+- Dano físico.
+- Dano econômico.
+- Risco à vida.
+- Interrupção operacional.
+
+Os resultados econômicos deverão ser apresentados como estimativas condicionadas às hipóteses e aos dados disponíveis.
+
+# 14. MODELAGEM 3D AVANÇADA
+
+Aprimorar o StructuralViewer3D.
+
+Implementar:
+- Modelo tridimensional paramétrico.
+- Visualização das superfícies.
+- Identificação dos materiais.
+- Visualização das aberturas.
+- Direção do vento.
+- Vetores de pressão.
+- Mapas de Cpe.
+- Mapas de Cpi.
+- Mapas de pressão líquida.
+- Diagramas de esforços.
+- Deformações amplificadas.
+- Zonas críticas.
+- Mecanismos de falha.
+
+Permitir:
+- Rotação.
+- Zoom.
+- Seleção de elementos.
+- Cortes.
+- Transparência.
+- Isolamento de componentes.
+- Comparação entre estados.
+
+A visualização de deformações deverá identificar explicitamente o fator de amplificação gráfica.
+
+Não confundir deformação visual amplificada com deformação física real.
+
+# 15. INTEGRAÇÃO FEM — OPENSEES E CALCULIX
+
+Transformar os atuais geradores em adaptadores de execução e validação.
+
+Para OpenSees:
+- Gerar geometria.
+- Nós.
+- Elementos.
+- Materiais.
+- Seções.
+- Apoios.
+- Ligações.
+- Cargas.
+- Combinações.
+- Análise linear.
+- Análise de segunda ordem.
+- Análise não linear.
+
+Para CalculiX:
+- Gerar malhas.
+- Propriedades.
+- Materiais.
+- Elementos.
+- Condições de contorno.
+- Cargas.
+- Contato, quando aplicável.
+- Resultados.
+
+Implementar:
+- Envio dos arquivos.
+- Execução no backend.
+- Captura de erros.
+- Monitoramento de convergência.
+- Importação dos resultados.
+- Comparação com o motor interno.
+
+O sistema deverá identificar claramente:
+1. Arquivo gerado.
+2. Solver disponível.
+3. Solver executado.
+4. Execução concluída.
+5. Execução convergida.
+6. Resultados validados.
+
+Não marcar como concluída uma simulação que apenas gerou um arquivo.
+
+# 16. INTEGRAÇÃO CFD — OPENFOAM
+
+Implementar integração progressiva com CFD.
+
+Permitir:
+- Importação da geometria.
+- Geração do domínio.
+- Camada limite atmosférica.
+- Perfil de entrada.
+- Rugosidade.
+- Obstáculos.
+- Malha.
+- Refinamento.
+- Modelos de turbulência.
+- Condições de contorno.
+- Convergência.
+- Pós-processamento.
+
+Implementar comparação entre:
+- Coeficientes normativos.
+- Coeficientes CFD.
+- Dados de túnel de vento.
+- Resultados experimentais.
+
+Exigir estudo de independência de malha e critérios de qualidade numérica.
+
+Não chamar de CFD validado um domínio que não foi efetivamente resolvido.
+
+# 17. VALIDAÇÃO MATEMÁTICA E TESTES AUTOMATIZADOS
+
+Esta é uma das partes mais importantes do projeto.
+
+Criar uma suíte permanente de testes.
+
+## 17.1 Testes unitários
+
+Testar individualmente:
+- Conversões.
+- Velocidade.
+- S1.
+- S2.
+- S3.
+- Pressão dinâmica.
+- Cpe.
+- Cpi.
+- Pressão líquida.
+- Áreas.
+- Forças.
+- Momentos.
+- Combinações.
+- Deslocamentos.
+- Resistências.
+- Probabilidades.
+
+## 17.2 Testes dimensionais
+
+Verificar automaticamente:
+- Pa.
+- kPa.
+- N.
+- kN.
+- N·m.
+- kN·m.
+- m.
+- mm.
+- m².
+- m³.
+- MPa.
+- GPa.
+
+Impedir multiplicações e comparações entre grandezas incompatíveis.
+
+Implementar um sistema central de unidades.
+
+## 17.3 Casos de referência
+
+Criar modelos de teste com resultados independentes conhecidos:
+
+A. Placa plana sob pressão uniforme.
+
+B. Viga biapoiada sob carga distribuída.
+
+C. Viga em balanço.
+
+D. Treliça simples.
+
+E. Pórtico simétrico.
+
+F. Pórtico submetido a vento lateral.
+
+G. Cobertura de duas águas submetida a sucção.
+
+H. Estrutura com abertura dominante.
+
+I. Fundação submetida a tombamento.
+
+J. Estrutura com perda de seção por corrosão.
+
+Comparar os resultados com soluções analíticas e programas independentes.
+
+Registrar tolerâncias de aceitação específicas para cada teste.
+
+## 17.4 Testes de regressão
+
+Sempre que uma fórmula for modificada, executar novamente toda a suíte.
+
+Manter histórico:
+- Versão anterior.
+- Versão atual.
+- Entradas.
+- Resultado anterior.
+- Resultado novo.
+- Diferença percentual.
+- Justificativa da alteração.
+
+## 17.5 Testes de equilíbrio
+
+Validar:
+
+ΣFx = 0
+
+ΣFy = 0
+
+ΣFz = 0
+
+ΣMx = 0
+
+ΣMy = 0
+
+ΣMz = 0
+
+Dentro da tolerância numérica especificada.
+
+## 17.6 Testes de consistência física
+
+Verificar:
+- Aumento de pressão com aumento de velocidade, mantendo os demais fatores constantes.
+- Relação quadrática da pressão com velocidade.
+- Conservação do equilíbrio.
+- Simetria quando a geometria e as ações forem simétricas.
+- Coerência das reações.
+- Coerência dos deslocamentos.
+- Não negatividade de variáveis que fisicamente não podem ser negativas.
+
+Não utilizar apenas testes que confirmem a própria implementação. Os resultados de referência deverão ser independentes.
+
+# 18. VALIDAÇÃO CENTRAL DE DADOS
+
+Criar um módulo único de validação para todos os formulários.
+
+Verificar:
+- Campos obrigatórios.
+- Limites físicos.
+- Compatibilidade geométrica.
+- Compatibilidade de materiais.
+- Unidades.
+- Coordenadas.
+- Dimensões.
+- Áreas.
+- Aberturas.
+- Número de elementos.
+- Condições de contorno.
+- Parâmetros meteorológicos.
+
+Classificar os problemas:
+
+ERRO: impede o cálculo.
+
+ALERTA: permite cálculo preliminar com ressalva.
+
+INFORMAÇÃO: hipótese ou parâmetro a confirmar.
+
+Não permitir cálculo normativo com dados essenciais ausentes.
+
+# 19. AUDITORIA, RASTREABILIDADE E SEGURANÇA
+
+Implementar:
+- Histórico de cálculos.
+- Identificação do analista.
+- Identificação do imóvel.
+- Data e hora.
+- Versão do motor.
+- Versão normativa.
+- Hash SHA-256.
+- Dados de entrada.
+- Dados meteorológicos.
+- Parâmetros utilizados.
+- Resultados.
+- Relatórios emitidos.
+- Alterações cadastrais.
+
+A rastreabilidade deverá permitir reproduzir um cálculo anterior exatamente, sem depender dos valores atuais do cadastro.
+
+Implementar backup, restauração e verificação de integridade.
+
+A auditoria não poderá ser apenas um histórico visual editável.
+
+# 20. RELATÓRIOS TÉCNICOS PDF
+
+Reconstruir os relatórios para apresentar uma memória de cálculo profissional.
+
+Estrutura mínima:
+
+1. Capa.
+2. Identificação do empreendimento.
+3. Identificação do responsável técnico.
+4. Objetivo.
+5. Escopo.
+6. Documentos utilizados.
+7. Normas aplicáveis.
+8. Caracterização geométrica.
+9. Materiais.
+10. Condições de conservação.
+11. Caracterização meteorológica.
+12. Velocidade básica.
+13. Fatores S1, S2 e S3.
+14. Cpe.
+15. Cpi.
+16. Pressões externas e internas.
+17. Pressões líquidas.
+18. Forças globais.
+19. Momentos.
+20. Verificações estruturais.
+21. Estabilidade global.
+22. Fundações.
+23. Deslocamentos.
+24. Análise probabilística.
+25. Curvas de fragilidade.
+26. Consequências.
+27. Mapas de vulnerabilidade.
+28. Modelo tridimensional.
+29. Hipóteses.
+30. Limitações.
+31. Testes e validações executados.
+32. Referências.
+33. Anexos.
+34. Hash de rastreabilidade.
+
+Cada resultado deverá indicar:
+- Fórmula.
+- Valores utilizados.
+- Unidade.
+- Substituição numérica.
+- Resultado.
+- Critério.
+- Situação.
+- Referência.
+
+Diferenciar resultados calculados, estimados, importados e não verificados.
+
+# 21. DASHBOARD E INTERFACE
+
+Preservar a identidade visual SYGMA AIS.
+
+Aprimorar:
+- Dashboard executivo.
+- Indicadores de risco.
+- Direção crítica.
+- Velocidade crítica.
+- Pressão máxima.
+- Sucção máxima.
+- Índices de utilização.
+- Estado de estabilidade.
+- Probabilidade de falha.
+- Nível de confiança dos dados.
+
+Criar um painel específico de qualidade da análise.
+
+O painel deverá mostrar:
+- Dados completos.
+- Dados incompletos.
+- Parâmetros normativos conferidos.
+- Parâmetros não conferidos.
+- Testes aprovados.
+- Testes reprovados.
+- Solver disponível.
+- Solver executado.
+- Maturidade do cálculo.
+
+Não classificar um cálculo como validado apenas porque foi concluído sem erro de programação.
+
+# 22. CONTROLE DE MATURIDADE DOS RESULTADOS
+
+Implementar quatro estados:
+
+**NÍVEL 1 — ESTIMATIVA**
+
+Dados incompletos, aproximações ou hipóteses ainda não verificadas.
+
+**NÍVEL 2 — CÁLCULO NORMATIVO**
+
+Parâmetros normativos conferidos, entradas completas e cálculos executados.
+
+**NÍVEL 3 — VERIFICAÇÃO INDEPENDENTE**
+
+Resultados comparados com referências analíticas ou ferramentas externas, com tolerâncias aprovadas.
+
+**NÍVEL 4 — VALIDAÇÃO AVANÇADA**
+
+Modelo validado para o escopo declarado, com ensaios, referências independentes, rastreabilidade e controle de qualidade documentados.
+
+Esses níveis deverão ser atribuídos automaticamente conforme os critérios efetivamente satisfeitos.
+
+Não permitir que o usuário marque manualmente uma análise como validada.
+
+# 23. REQUISITOS DE PROGRAMAÇÃO
+
+Preservar:
+- React.
+- TypeScript.
+- Vite.
+- Three.js.
+- Recharts.
+- Estrutura existente.
+
+Reorganizar o código em módulos independentes.
+
+Separar:
+- Interface.
+- Dados.
+- Cálculos.
+- Normas.
+- Solvers.
+- Validações.
+- Relatórios.
+- Persistência.
+
+Implementar:
+- TypeScript estrito.
+- Tipos de unidades.
+- Tratamento de erros.
+- Logs.
+- Testes automatizados.
+- Controle de versões.
+- Processamento assíncrono para cálculos pesados.
+- Worker para simulações intensivas, quando necessário.
+
+Não colocar fórmulas complexas diretamente dentro de componentes React.
+
+Toda fórmula deverá pertencer ao motor matemático correspondente.
+
+Evitar dependência de serviços online para executar cálculos essenciais.
+
+Manter modo offline funcional para operações locais, cálculos disponíveis e relatórios.
+
+# 24. ETAPAS OBRIGATÓRIAS DE EXECUÇÃO NO AI STUDIO
+
+Executar o trabalho em etapas, preservando o projeto existente.
+
+**ETAPA 1 — DIAGNÓSTICO**
+
+Revisar todos os arquivos.
+
+Identificar funções incompletas, duplicadas, aproximadas ou inconsistentes.
+
+Produzir inventário das correções.
+
+**ETAPA 2 — MOTOR MATEMÁTICO**
+
+Corrigir fórmulas, unidades, sinais, coeficientes, composição vetorial e validação.
+
+**ETAPA 3 — MOTOR ESTRUTURAL**
+
+Implementar análise matricial, propriedades reais de seções e verificações estruturais.
+
+**ETAPA 4 — MOTOR PROBABILÍSTICO**
+
+Reconstruir Gumbel, Monte Carlo, confiabilidade e fragilidade.
+
+**ETAPA 5 — SOLVERS**
+
+Completar adaptadores e integração efetiva com OpenSees, CalculiX e OpenFOAM.
+
+**ETAPA 6 — VALIDAÇÃO**
+
+Criar e executar os testes matemáticos, dimensionais, estruturais e de regressão.
+
+**ETAPA 7 — INTERFACE E RELATÓRIOS**
+
+Integrar os novos motores às telas existentes e reconstruir os relatórios.
+
+**ETAPA 8 — HOMOLOGAÇÃO**
+
+Executar a auditoria final de todo o aplicativo.
+
+Não encerrar a tarefa apenas apresentando um plano ou um protótipo.
+
+Implementar efetivamente as correções possíveis dentro do projeto.
+
+# 25. CRITÉRIOS DE ACEITAÇÃO FINAL
+
+A versão não poderá ser considerada concluída sem:
+
+1. Todas as fórmulas críticas identificadas e documentadas.
+2. Todas as unidades verificadas.
+3. Cpe e Cpi implementados por procedimentos normativos aplicáveis.
+4. Composição vetorial corrigida.
+5. Equilíbrio global verificado.
+6. Propriedades reais das seções disponíveis.
+7. Verificações estruturais fundamentadas.
+8. Verificação de estabilidade e fundações tecnicamente delimitada.
+9. Gumbel e Monte Carlo metodologicamente reconstruídos.
+10. Validação dos dados meteorológicos.
+11. Testes unitários.
+12. Testes de integração.
+13. Testes de regressão.
+14. Comparação com resultados independentes.
+15. Relatórios rastreáveis.
+16. Modo offline testado.
+17. Ausência de resultados fictícios.
+18. Ausência de falhas críticas conhecidas não comunicadas.
+19. Build de produção executado com sucesso.
+20. Documentação técnica atualizada.
+
+# 26. AUDITORIA FINAL AUTOMÁTICA
+
+Criar uma função denominada:
+
+`runCompleteEngineeringAudit()`
+
+Ela deverá executar uma sequência de verificações e produzir um relatório estruturado contendo:
+
+- Integridade do projeto.
+- Integridade dos dados.
+- Consistência das unidades.
+- Validade dos parâmetros.
+- Verificação das fórmulas.
+- Testes matemáticos.
+- Testes estruturais.
+- Testes probabilísticos.
+- Testes de equilíbrio.
+- Testes de regressão.
+- Integridade dos relatórios.
+- Estado dos adaptadores externos.
+- Convergência dos solvers, quando executados.
+- Limitações encontradas.
+
+O relatório deverá classificar cada item como:
+
+APROVADO  
+REPROVADO  
+PENDENTE  
+NÃO APLICÁVEL
+
+Nenhum teste poderá ser classificado como aprovado sem ter sido realmente executado.
+
+---
+
+# 27. ENTREGA FINAL
+
+Entregar uma nova versão funcional do SYGMA WIND DAMAGE AI, mantendo a identidade visual SYGMA AIS e aprimorando profundamente sua capacidade técnica.
+
+A plataforma deverá oferecer:
+
+- Cálculo normativo de vento.
+- Análise aerodinâmica.
+- Análise estrutural.
+- Análise de estabilidade.
+- Avaliação de vulnerabilidade.
+- Análise probabilística.
+- Curvas de fragilidade.
+- Modelagem tridimensional.
+- Integração FEM.
+- Integração CFD.
+- Análise de consequências.
+- Relatórios profissionais.
+- Auditoria integral.
+- Operação offline.
+
+**INSTRUÇÃO FINAL E INEGOCIÁVEL:**
+
+A confiabilidade matemática e física deverá prevalecer sobre a quantidade de funcionalidades e a aparência da interface.
+
+Não mascarar limitações com indicadores verdes, classificações automáticas ou relatórios visualmente sofisticados.
+
+Não inventar coeficientes, resistências, parâmetros meteorológicos, resultados de solver ou referências normativas.
+
+Se determinada função ainda não puder ser implementada com rigor suficiente, deverá permanecer identificada como pendente, experimental ou preliminar.
+
+O produto final deverá permitir que um engenheiro compreenda exatamente como cada resultado foi obtido, reproduza o cálculo, verifique suas hipóteses e identifique as limitações existentes.
+
+**OBJETIVO: CONSTRUIR UMA PLATAFORMA DE ENGENHARIA DE VENTO COM MATURIDADE MATEMÁTICA, NORMATIVA, ESTRUTURAL E COMPUTACIONAL DEMONSTRÁVEL — SYGMA WIND DAMAGE AI.**

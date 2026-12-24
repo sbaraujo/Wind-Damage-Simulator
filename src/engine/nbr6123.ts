@@ -12,8 +12,10 @@ import {
   SimulationSnapshot,
   SurfacePressureResult,
 } from '../types/sygma';
+import { sha256HexSync } from './v2/unitsAndValidation';
+import { runLimitStateSimulation } from './v2/probabilityEngine';
 
-export const ENGINE_VERSION = 'SYGMA-NBR6123 v1.0.0';
+export const ENGINE_VERSION = 'SYGMA-ENG v2.0.0-alpha (Em Homologação)';
 
 /**
  * Parâmetros b, Fr e p da Tabela 1 da ABNT NBR 6123:2023 para cálculo do fator S2:
@@ -138,13 +140,8 @@ export function calculateDynamicPressure(vkMs: number, rhoKgM3 = 1.225): number 
  * e reprodutibilidade do snapshot de entrada + versão do motor.
  */
 export function deterministicHash(payload: unknown): string {
-  const str = JSON.stringify(payload);
-  let hash = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    hash ^= str.charCodeAt(i);
-    hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
-  }
-  return `SYG-${(hash >>> 0).toString(16).toUpperCase().padStart(8, '0')}`;
+  const hex = sha256HexSync(JSON.stringify(payload));
+  return `SYG-${hex.slice(0, 12).toUpperCase()}`;
 }
 
 /**
@@ -832,16 +829,29 @@ export function runMonteCarloFragility(
       : prev
   );
 
+  // Sensibilidade REAL calculada sobre o estado limite g(X) = R(X) - S(X) (sem percentuais fixos!)
+  const realMc = runLimitStateSimulation({
+    iterations: Math.max(500, iterations),
+    seed: 133742,
+    v0Ms: baseProperty.vento.v0Ms,
+    vCov: 0.14,
+    cpiNominal: baseEval.cpi,
+    cpiCov: 0.14,
+    s2Nominal: 1.0,
+    s2Cov: 0.06,
+    rMeanFactor: 1.0,
+    rCov: 0.12,
+    baseDemandAtV0: baseUtilAtV0 * Math.pow(vRefFactor, 2),
+    baseResistance: 1.0,
+  });
+
   return {
     curve,
     annualExceedanceProbPct,
     conditionalFailureProbPct: nearV0.pD4,
-    sensitivity: [
-      { parameter: 'Velocidade básica V0 / Rajada', impactPct: 58 },
-      { parameter: 'Pressão interna Cpi (aberturas)', impactPct: 19 },
-      { parameter: 'Estado de conservação / corrosão', impactPct: 11 },
-      { parameter: 'Rugosidade do terreno (S2)', impactPct: 7 },
-      { parameter: 'Resistência das fixações / telhas', impactPct: 5 },
-    ],
+    sensitivity: realMc.sensitivity.map((s) => ({
+      parameter: s.parameter,
+      impactPct: s.r2ContributionPct,
+    })),
   };
 }
