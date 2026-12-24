@@ -2,6 +2,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { Analyst, DamageLevel, Property, SimulationSnapshot } from '../types/sygma';
 import { DAMAGE_LEVEL_INFO } from './nbr6123';
+import { SteelOptimizationResult } from './v2/steelOptimizer';
 
 const DAMAGE_ORDER: DamageLevel[] = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
 const DAMAGE_COLORS: Record<DamageLevel, [number, number, number]> = {
@@ -865,4 +866,327 @@ export async function exportUserManualPdf(): Promise<void> {
   }
 
   doc.save('SYGMA_Manual_do_Usuario_Completo.pdf');
+}
+
+function drawOptimizationMassChart(
+  doc: jsPDF,
+  opt: SteelOptimizationResult,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+) {
+  const bars = [
+    { label: 'Atual', kg: opt.baseline.totalMassKg, color: [100, 116, 139] as [number, number, number] },
+    ...opt.topCandidates.slice(0, 5).map((c, idx) => ({
+      label: `#${idx + 1} ${c.pilar.id.replace('x', '×')}/${c.viga.id.replace('x', '×')}`,
+      kg: c.totalMassKg,
+      color: (idx === 0 ? [249, 115, 22] : [14, 165, 233]) as [number, number, number],
+    })),
+  ];
+  const maxKg = Math.max(100, ...bars.map((b) => b.kg)) * 1.15;
+
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.25);
+  doc.roundedRect(x, y, w, h, 2, 2, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Comparativo de Consumo Total de Aço (kg) — Atual × Melhores Combinações', x + 4, y + 6);
+
+  const labelW = 54;
+  const plotX = x + labelW;
+  const plotW = w - labelW - 22;
+  const rowH = (h - 13) / Math.max(1, bars.length);
+
+  bars.forEach((b, idx) => {
+    const ry = y + 10 + idx * rowH;
+    const barW = (b.kg / maxKg) * plotW;
+
+    doc.setFont('helvetica', idx <= 1 ? 'bold' : 'normal');
+    doc.setFontSize(6.6);
+    doc.setTextColor(30, 41, 59);
+    const lbl = b.label.length > 26 ? b.label.slice(0, 25) + '…' : b.label;
+    doc.text(lbl, x + 4, ry + rowH * 0.6);
+
+    doc.setFillColor(...b.color);
+    doc.rect(plotX, ry + rowH * 0.16, barW, rowH * 0.58, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(6.6);
+    doc.setTextColor(15, 23, 42);
+    doc.text(
+      `${b.kg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg`,
+      plotX + barW + 2,
+      ry + rowH * 0.6
+    );
+  });
+}
+
+export function exportSteelOptimizationPdf(
+  opt: SteelOptimizationResult,
+  property: Property,
+  analyst: Analyst | undefined,
+  options?: { autoPrint?: boolean }
+): string {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const reportCode = `SYG-OPT-${opt.sha256Hash.slice(0, 8)}`;
+  const nowStr = new Date().toLocaleString('pt-BR');
+
+  // ====== PÁGINA 1 — CABEÇALHO & COMPARATIVO ANTES × DEPOIS ======
+  doc.setFillColor(5, 11, 23);
+  doc.rect(0, 0, 210, 38, 'F');
+  doc.setFillColor(14, 165, 233);
+  doc.rect(0, 0, 210, 2.5, 'F');
+  doc.setFillColor(249, 115, 22);
+  doc.rect(0, 38, 210, 1.5, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(19);
+  doc.text('SYGMA', 14, 17);
+  doc.setTextColor(249, 115, 22);
+  doc.text('WIND DAMAGE', 42, 17);
+
+  doc.setTextColor(226, 232, 240);
+  doc.setFontSize(11);
+  doc.text('RELATÓRIO DE OTIMIZAÇÃO DE SEÇÕES METÁLICAS (MENOR CONSUMO DE AÇO)', 14, 26);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.8);
+  doc.setTextColor(148, 163, 184);
+  doc.text(
+    `Código: ${reportCode}   |   Hash SHA-256: ${opt.sha256Hash}   |   Emitido em ${nowStr}   |   Motor: ${opt.engineVersion}`,
+    14,
+    33
+  );
+
+  // KPI strip
+  const savingsLabel =
+    opt.savingsKg >= 0
+      ? `-${opt.savingsKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg (-${opt.savingsPct.toFixed(1)}%)`
+      : `+${Math.abs(opt.savingsKg).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg (+${Math.abs(opt.savingsPct).toFixed(1)}%)`;
+
+  const kpis: Array<{ label: string; value: string; sub: string; accent?: [number, number, number] }> = [
+    {
+      label: 'Direção Crítica',
+      value: opt.directionUsed,
+      sub: `Vk=${opt.vkMsUsed.toFixed(1)} m/s · q=${opt.qPaUsed.toFixed(0)} Pa`,
+    },
+    {
+      label: 'Peso Atual',
+      value: `${opt.baseline.totalMassKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg`,
+      sub: `${opt.baseline.pilar.id} / ${opt.baseline.viga.id}`,
+    },
+    {
+      label: 'Peso Otimizado',
+      value: `${opt.optimal.totalMassKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg`,
+      sub: `${opt.optimal.pilar.id} / ${opt.optimal.viga.id}`,
+      accent: [56, 189, 248],
+    },
+    {
+      label: opt.savingsKg >= 0 ? 'Economia de Aço' : 'Reforço Necessário',
+      value: savingsLabel,
+      sub: opt.feasibleFound ? 'Viável (IU ≤ 1,00)' : 'Verificar catálogo',
+      accent: opt.savingsKg >= 0 ? [52, 211, 153] : [249, 115, 22],
+    },
+  ];
+  kpis.forEach((k, i) => {
+    const kx = 14 + i * 46;
+    doc.setFillColor(11, 24, 46);
+    doc.roundedRect(kx, 45, 44, 19, 2, 2, 'F');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.8);
+    doc.setTextColor(148, 163, 184);
+    doc.text(k.label, kx + 3, 50.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(...(k.accent ?? [255, 255, 255]));
+    doc.text(k.value, kx + 3, 56.8);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.2);
+    doc.setTextColor(203, 213, 225);
+    doc.text(k.sub, kx + 3, 61.5);
+  });
+
+  // Dados do imóvel e parâmetros da otimização
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('1. Identificação do Imóvel e Parâmetros de Otimização', 14, 73);
+
+  autoTable(doc, {
+    startY: 76,
+    theme: 'grid',
+    headStyles: { fillColor: [7, 16, 32], fontSize: 8 },
+    bodyStyles: { fontSize: 7.8, textColor: [30, 41, 59] },
+    head: [['Parâmetro', 'Valor', 'Parâmetro', 'Valor']],
+    body: [
+      ['Empreendimento', property.nomeEmpreendimento, 'Município / UF', `${property.municipio}/${property.estado}`],
+      [
+        'Geometria (C × L × H)',
+        `${property.estrutura.comprimentoM} × ${property.estrutura.larguraM} × ${property.estrutura.alturaPilaresM} m`,
+        'Nº de Pórticos / Inclinação',
+        `${property.estrutura.numeroPorticos} / ${property.estrutura.inclinacaoGraus}°`,
+      ],
+      [
+        'Direção Crítica / Vk',
+        `${opt.directionUsed} (${opt.vkMsUsed.toFixed(2)} m/s)`,
+        'Pressão q / Cpi / γf',
+        `${opt.qPaUsed.toFixed(1)} Pa / ${opt.cpiUsed.toFixed(2)} / ${opt.gammaFUsed.toFixed(2)}`,
+      ],
+      [
+        'Base / Limite Desloc.',
+        `${opt.fixedBase ? 'Engastada' : 'Rotulada'} / H/${opt.driftLimitRatio} (${opt.driftLimitMm.toFixed(1)} mm)`,
+        'Aço (fy / fyd) / Perda Corrosão',
+        `${opt.fyMPa} / ${opt.fydMPa} MPa / ${(opt.corrosionLossRatio * 100).toFixed(0)}%`,
+      ],
+      [
+        'Combinações Avaliadas',
+        `${opt.evaluatedCount} (${opt.feasibleCount} viáveis)`,
+        'Responsável / Analista',
+        analyst ? `${analyst.nomeCompleto} (${analyst.crea || 'S/ CREA'})` : 'Revisão pendente',
+      ],
+    ],
+  });
+
+  const yAfterInfo = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 120;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  doc.text('2. Comparativo Técnico: Seções Atuais × Seções Otimizadas', 14, yAfterInfo + 9);
+
+  autoTable(doc, {
+    startY: yAfterInfo + 12,
+    theme: 'striped',
+    headStyles: { fillColor: [7, 16, 32], fontSize: 8 },
+    bodyStyles: { fontSize: 7.8, textColor: [30, 41, 59] },
+    head: [['Item', 'Atual (Referência)', 'Otimizado (Menor Aço)', 'Variação / Status']],
+    body: [
+      ['Perfil dos Pilares', opt.baseline.pilar.nome, opt.optimal.pilar.nome, `${opt.baseline.colMassKg.toFixed(0)} → ${opt.optimal.colMassKg.toFixed(0)} kg`],
+      ['Perfil das Vigas / Tesouras', opt.baseline.viga.nome, opt.optimal.viga.nome, `${opt.baseline.rafterMassKg.toFixed(0)} → ${opt.optimal.rafterMassKg.toFixed(0)} kg`],
+      ['Perfil das Terças', opt.baseline.terca.nome, opt.optimal.terca.nome, `${opt.baseline.purlinMassKg.toFixed(0)} → ${opt.optimal.purlinMassKg.toFixed(0)} kg`],
+      [
+        'Consumo Total de Aço (kg)',
+        `${opt.baseline.totalMassKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`,
+        `${opt.optimal.totalMassKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`,
+        savingsLabel,
+      ],
+      ['IU Pilar (N/A + M/Wx)/fyd', opt.baseline.iuPilar.toFixed(3), opt.optimal.iuPilar.toFixed(3), opt.optimal.iuPilar <= 1 ? 'OK (≤ 1,00)' : 'Excede limite'],
+      ['IU Viga (N/A + M/Wx)/fyd', opt.baseline.iuViga.toFixed(3), opt.optimal.iuViga.toFixed(3), opt.optimal.iuViga <= 1 ? 'OK (≤ 1,00)' : 'Excede limite'],
+      ['IU Terça (M/Wx)/fyd', opt.baseline.iuTerca.toFixed(3), opt.optimal.iuTerca.toFixed(3), opt.optimal.iuTerca <= 1 ? 'OK (≤ 1,00)' : 'Excede limite'],
+      [
+        'Deslocamento Topo (mm)',
+        `${opt.baseline.maxDispMm.toFixed(1)} mm`,
+        `${opt.optimal.maxDispMm.toFixed(1)} mm`,
+        `Limite: ${opt.driftLimitMm.toFixed(1)} mm`,
+      ],
+      [
+        'Momento Máx. Pilar / Viga',
+        `${opt.baseline.maxMomentPilarKNm.toFixed(1)} / ${opt.baseline.maxMomentVigaKNm.toFixed(1)} kN·m`,
+        `${opt.optimal.maxMomentPilarKNm.toFixed(1)} / ${opt.optimal.maxMomentVigaKNm.toFixed(1)} kN·m`,
+        opt.optimal.equilibriumApproved ? 'Equilíbrio OK' : 'Verificar equil.',
+      ],
+    ],
+  });
+
+  const yAfterComp = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 195;
+  drawOptimizationMassChart(doc, opt, 14, yAfterComp + 6, 182, 54);
+
+  // ====== PÁGINA 2 — RANKING DE ALTERNATIVAS, HIPÓTESES, AVISOS E ASSINATURA ======
+  doc.addPage();
+  drawPageHeader(doc, 'Ranking de Combinações e Premissas', `Código: ${reportCode}`);
+
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('3. Melhores Combinações Avaliadas (Catálogo Gerdau W/HP + Ue)', 14, 28);
+
+  autoTable(doc, {
+    startY: 32,
+    theme: 'grid',
+    headStyles: { fillColor: [7, 16, 32], fontSize: 7.4 },
+    bodyStyles: { fontSize: 7.2, textColor: [30, 41, 59] },
+    head: [['#', 'Pilar', 'Viga', 'Terça', 'Aço (kg)', 'IU Pilar', 'IU Viga', 'IU Terça', 'Desl. (mm)', 'Status']],
+    body: opt.topCandidates.map((c) => [
+      c.rank,
+      c.pilar.nome,
+      c.viga.nome,
+      c.terca.nome,
+      c.totalMassKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 }),
+      c.iuPilar.toFixed(2),
+      c.iuViga.toFixed(2),
+      c.iuTerca.toFixed(2),
+      c.maxDispMm.toFixed(1),
+      c.feasible ? 'Viável' : 'Acima lim.',
+    ]),
+  });
+
+  let y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 110) + 10;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  doc.text('4. Premissas de Cálculo (DSM 2D)', 14, y);
+  y += 6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.3);
+  doc.setTextColor(51, 65, 85);
+  opt.assumptions.forEach((a) => {
+    const lines = doc.splitTextToSize(`• ${a}`, 180);
+    doc.text(lines, 16, y);
+    y += lines.length * 4.3 + 1.4;
+  });
+
+  y += 5;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(180, 83, 9);
+  doc.text('5. Avisos Técnicos e Limitações (Pré-dimensionamento)', 14, y);
+  y += 6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.3);
+  doc.setTextColor(51, 65, 85);
+  opt.warnings.forEach((w) => {
+    const lines = doc.splitTextToSize(`• ${w}`, 180);
+    doc.text(lines, 16, y);
+    y += lines.length * 4.3 + 1.4;
+  });
+
+  // Assinatura
+  const sigY = Math.min(258, y + 20);
+  doc.setDrawColor(100, 116, 139);
+  doc.setLineWidth(0.3);
+  doc.line(14, sigY, 108, sigY);
+  doc.setFontSize(8.2);
+  doc.setTextColor(30, 41, 59);
+  doc.text(
+    analyst
+      ? `${analyst.nomeCompleto} — ${analyst.especialidade}\nCREA: ${analyst.crea || 'Não informado'}/${analyst.ufCrea || '-'}  |  ${analyst.empresa}`
+      : 'Responsável Técnico — Revisão obrigatória antes de fabricação/obra',
+    14,
+    sigY + 4.5
+  );
+  doc.text(`Hash SHA-256: ${opt.sha256Hash}`, 196, sigY + 4.5, { align: 'right' });
+
+  const totalPages = doc.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(226, 232, 240);
+    doc.setLineWidth(0.2);
+    doc.line(14, 284, 196, 284);
+    doc.setFontSize(7.5);
+    doc.setTextColor(100, 116, 139);
+    doc.text('SYGMA Wind Damage AI v2.0 — Relatório de Otimização de Seções Metálicas (Nível 1 — Estimativa)', 14, 289.5);
+    doc.text(`Página ${p} de ${totalPages}`, 196, 289.5, { align: 'right' });
+  }
+
+  if (options?.autoPrint) {
+    doc.autoPrint({ variant: 'non-conform' });
+  }
+  doc.save(`${reportCode}.pdf`);
+  return reportCode;
 }

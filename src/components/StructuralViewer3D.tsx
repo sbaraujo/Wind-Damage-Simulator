@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Maximize2, RotateCcw, ChevronDown, ChevronUp, Play, Pause, Wind } from 'lucide-react';
 import { DirectionResult, StructuralParams } from '../types/sygma';
+import { resolveSectionByName } from '../engine/v2/sectionLibrary';
 
 export type ViewerMode = 'geometria' | 'pressao' | 'utilizacao' | 'wireframe';
 
@@ -551,8 +552,18 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
     };
 
     const framesGroup = new THREE.Group();
-    const colThick = isConcrete ? 0.58 : 0.36;
-    const beamH = isConcrete ? 0.85 : 0.48;
+    const matCat = isConcrete ? 'concreto' : estrutura.materialPrincipal.tipo === 'madeira' ? 'madeira' : 'aco';
+    const pilSec = resolveSectionByName(estrutura.perfilPilar, matCat).section;
+    const vigSec = resolveSectionByName(estrutura.perfilViga, matCat).section;
+    const terSec = resolveSectionByName(estrutura.perfilTerca, matCat).section;
+
+    // Dimensões visuais proporcionais às seções reais cadastradas/otimizadas (escala ampliada p/ legibilidade)
+    const visualScale = isConcrete ? 1.15 : 1.35;
+    const colThick = Math.max(0.24, Math.min(0.95, (pilSec.bf_mm / 1000) * visualScale + (isConcrete ? 0.2 : 0.14)));
+    const colDepth = Math.max(0.28, Math.min(1.05, (pilSec.d_mm / 1000) * visualScale + (isConcrete ? 0.15 : 0.08)));
+    const beamH = Math.max(0.26, Math.min(1.05, (vigSec.d_mm / 1000) * visualScale + (isConcrete ? 0.22 : 0.08)));
+    const beamThick = Math.max(0.16, Math.min(0.55, (vigSec.bf_mm / 1000) * visualScale + 0.06));
+    const purlinH = Math.max(0.12, Math.min(0.36, (terSec.d_mm / 1000) * 1.1));
 
     for (let i = 0; i < nFrames; i++) {
       const z = -L / 2 + i * baySpacing;
@@ -570,8 +581,8 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
       const topL = new THREE.Vector3(-W / 2 + localSway, H + 0.35, z);
       const topR = new THREE.Vector3(W / 2 + localSway, isOnePitch ? H + ridgeRise + 0.35 : H + 0.35, z);
 
-      addMember(baseL, topL, colThick, colThick * 1.15, colMat, framesGroup);
-      addMember(baseR, topR, colThick, colThick * 1.15, colMat, framesGroup);
+      addMember(baseL, topL, colThick, colDepth, colMat, framesGroup);
+      addMember(baseR, topR, colThick, colDepth, colMat, framesGroup);
 
       if (estrutura.numeroVaosTransversais >= 2 && !isOnePitch) {
         const step = W / estrutura.numeroVaosTransversais;
@@ -583,7 +594,7 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
             new THREE.Vector3(xi, 0.35, z),
             new THREE.Vector3(xi + localSway * 0.85, yi, z),
             colThick * 0.85,
-            colThick * 0.85,
+            colDepth * 0.85,
             colMat,
             framesGroup
           );
@@ -591,7 +602,7 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
       }
 
       if (isOnePitch) {
-        addMember(topL, topR, 0.28, beamH, beamMat, framesGroup);
+        addMember(topL, topR, beamThick, beamH, beamMat, framesGroup);
       } else if (isShed) {
         const bays = 3;
         const bw = W / bays;
@@ -601,14 +612,14 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
           const pA = new THREE.Vector3(x0, H + 0.35, z);
           const pPeak = new THREE.Vector3(x0 + bw * 0.25, H + ridgeRise + 0.35, z);
           const pB = new THREE.Vector3(x1, H + 0.35, z);
-          addMember(pA, pPeak, 0.22, 0.32, beamMat, framesGroup);
-          addMember(pPeak, pB, 0.22, 0.32, beamMat, framesGroup);
+          addMember(pA, pPeak, beamThick * 0.8, beamH * 0.72, beamMat, framesGroup);
+          addMember(pPeak, pB, beamThick * 0.8, beamH * 0.72, beamMat, framesGroup);
           addMember(pA, pB, 0.16, 0.2, purlinMat, framesGroup);
         }
       } else {
         const ridge = new THREE.Vector3(localSway, H + ridgeRise + 0.35, z);
-        addMember(topL, ridge, 0.28, beamH, beamMat, framesGroup);
-        addMember(ridge, topR, 0.28, beamH, beamMat, framesGroup);
+        addMember(topL, ridge, beamThick, beamH, beamMat, framesGroup);
+        addMember(ridge, topR, beamThick, beamH, beamMat, framesGroup);
 
         if (estrutura.tipoCobertura === 'trelica' || estrutura.tipologia === 'trelica_metalica') {
           addMember(
@@ -645,13 +656,13 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
       if (isOnePitch) {
         const x = -W / 2 + f * W + swayTopX * 0.8;
         const y = H + f * ridgeRise + 0.65;
-        addMember(new THREE.Vector3(x, y, -L / 2), new THREE.Vector3(x, y, L / 2), 0.12, 0.18, purlinMat, purlinGroup);
+        addMember(new THREE.Vector3(x, y, -L / 2), new THREE.Vector3(x, y, L / 2), 0.12, purlinH, purlinMat, purlinGroup);
       } else {
         const xL = -W / 2 + f * (W / 2) + swayTopX * 0.8;
         const yL = H + f * ridgeRise + 0.65;
-        addMember(new THREE.Vector3(xL, yL, -L / 2), new THREE.Vector3(xL, yL, L / 2), 0.12, 0.18, purlinMat, purlinGroup);
+        addMember(new THREE.Vector3(xL, yL, -L / 2), new THREE.Vector3(xL, yL, L / 2), 0.12, purlinH, purlinMat, purlinGroup);
         const xR = W / 2 - f * (W / 2) + swayTopX * 0.8;
-        addMember(new THREE.Vector3(xR, yL, -L / 2), new THREE.Vector3(xR, yL, L / 2), 0.12, 0.18, purlinMat, purlinGroup);
+        addMember(new THREE.Vector3(xR, yL, -L / 2), new THREE.Vector3(xR, yL, L / 2), 0.12, purlinH, purlinMat, purlinGroup);
       }
     }
     purlinGroup.position.y = explodeOffset * 0.65;
@@ -881,11 +892,14 @@ export const StructuralViewer3D: React.FC<StructuralViewer3DProps> = ({
         </>
       ) : (
         <>
-          <div className="absolute top-3 left-3 bg-[#050b17]/92 border border-sky-400/20 rounded-md px-3 py-1.5 text-[11px] text-slate-200 pointer-events-none">
+          <div className="absolute top-3 left-3 bg-[#050b17]/92 border border-sky-400/20 rounded-md px-3 py-1.5 text-[11px] text-slate-200 pointer-events-none space-y-0.5">
             <div className="font-semibold text-white">{estrutura.templateNome}</div>
             <div className="text-slate-400 tabular-nums">
               {estrutura.comprimentoM} m × {estrutura.larguraM} m × {estrutura.alturaPilaresM} m · {estrutura.numeroPorticos} pórticos
               {directionResult ? ` · Direção ${directionResult.direction}` : ''}
+            </div>
+            <div className="font-mono text-[10px] text-sky-300">
+              Pilar: {estrutura.perfilPilar} · Viga: {estrutura.perfilViga} · Terça: {estrutura.perfilTerca}
             </div>
           </div>
 

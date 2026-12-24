@@ -2,14 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Layers, Search } from 'lucide-react';
 import { Property } from '../types/sygma';
+import { geocodeLocation } from '../services/geoLookup';
 
 interface GeoMapProps {
   properties: Property[];
   activeProperty: Property;
-  onSelectCoordinates?: (lat: number, lng: number) => void;
+  onSelectCoordinates?: (lat: number, lng: number, altitudeM?: number) => void;
   onSelectProperty?: (id: string) => void;
   heightClass?: string;
 }
+
+const activePinIcon = L.divIcon({
+  className: 'sygma-active-pin',
+  html: `<div style="width:20px;height:20px;border-radius:9999px;background:#f97316;border:3px solid #ffffff;box-shadow:0 0 0 4px rgba(249,115,22,0.35),0 2px 8px rgba(0,0,0,0.6);cursor:grab;"></div>`,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+});
 
 export const GeoMap: React.FC<GeoMapProps> = ({
   properties,
@@ -22,11 +30,23 @@ export const GeoMap: React.FC<GeoMapProps> = ({
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.TileLayer | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
+  const lastCenteredIdRef = useRef<string>('');
+  const lastCoordsRef = useRef<{ lat: number; lon: number }>({
+    lat: activeProperty.latitude,
+    lon: activeProperty.longitude,
+  });
+
+  // Refs evitam closures obsoletas em eventos do Leaflet
+  const onSelectCoordsRef = useRef(onSelectCoordinates);
+  const onSelectPropRef = useRef(onSelectProperty);
+  onSelectCoordsRef.current = onSelectCoordinates;
+  onSelectPropRef.current = onSelectProperty;
 
   const [baseLayer, setBaseLayer] = useState<'osm' | 'sat'>('osm');
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [searchOk, setSearchOk] = useState<string | null>(null);
 
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return;
@@ -45,7 +65,10 @@ export const GeoMap: React.FC<GeoMapProps> = ({
 
     const markers = L.layerGroup().addTo(map);
     map.on('click', (e: L.LeafletMouseEvent) => {
-      onSelectCoordinates?.(Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5)));
+      onSelectCoordsRef.current?.(
+        Number(e.latlng.lat.toFixed(5)),
+        Number(e.latlng.lng.toFixed(5))
+      );
     });
 
     mapRef.current = map;
@@ -83,53 +106,89 @@ export const GeoMap: React.FC<GeoMapProps> = ({
 
     properties.forEach((p) => {
       const isActive = p.id === activeProperty.id;
-      const circle = L.circleMarker([p.latitude, p.longitude], {
-        radius: isActive ? 10 : 7,
-        fillColor: isActive ? '#f97316' : '#0ea5e9',
-        color: '#ffffff',
-        weight: isActive ? 2.5 : 1.5,
-        opacity: 1,
-        fillOpacity: 0.9,
-      });
-      circle.bindPopup(
-        `<div style="font-size:12px;line-height:1.4">
-          <strong>${p.nomeEmpreendimento}</strong><br/>
-          ${p.municipio}/${p.estado} · V0: ${p.vento.v0Ms} m/s<br/>
-          Lat ${p.latitude.toFixed(4)}, Lon ${p.longitude.toFixed(4)}
-        </div>`
-      );
-      circle.on('click', () => {
-        onSelectProperty?.(p.id);
-      });
-      circle.addTo(markers);
+      if (!Number.isFinite(p.latitude) || !Number.isFinite(p.longitude)) return;
+
+      if (isActive) {
+        const marker = L.marker([p.latitude, p.longitude], {
+          draggable: true,
+          icon: activePinIcon,
+        });
+        marker.bindPopup(
+          `<div style="font-size:12px;line-height:1.4">
+            <strong>${p.nomeEmpreendimento}</strong><br/>
+            ${p.municipio}/${p.estado} · V0: ${p.vento.v0Ms} m/s<br/>
+            Lat ${p.latitude.toFixed(5)}, Lon ${p.longitude.toFixed(5)} · Alt ${p.altitudeM} m<br/>
+            <span style="color:#64748b">Arraste o pino ou clique no mapa para ajustar.</span>
+          </div>`
+        );
+        marker.on('dragend', () => {
+          const pos = marker.getLatLng();
+          onSelectCoordsRef.current?.(Number(pos.lat.toFixed(5)), Number(pos.lng.toFixed(5)));
+        });
+        marker.addTo(markers);
+      } else {
+        const circle = L.circleMarker([p.latitude, p.longitude], {
+          radius: 7,
+          fillColor: '#0ea5e9',
+          color: '#ffffff',
+          weight: 1.5,
+          opacity: 1,
+          fillOpacity: 0.9,
+        });
+        circle.bindPopup(
+          `<div style="font-size:12px;line-height:1.4">
+            <strong>${p.nomeEmpreendimento}</strong><br/>
+            ${p.municipio}/${p.estado} · V0: ${p.vento.v0Ms} m/s<br/>
+            Lat ${p.latitude.toFixed(5)}, Lon ${p.longitude.toFixed(5)} · Alt ${p.altitudeM} m
+          </div>`
+        );
+        circle.on('click', () => {
+          onSelectPropRef.current?.(p.id);
+        });
+        circle.addTo(markers);
+      }
     });
 
-    map.setView([activeProperty.latitude, activeProperty.longitude], Math.max(map.getZoom(), 11), {
-      animate: true,
-    });
-  }, [properties, activeProperty.id, activeProperty.latitude, activeProperty.longitude]);
+    const idChanged = lastCenteredIdRef.current !== activeProperty.id;
+    const coordJump =
+      Math.hypot(
+        activeProperty.latitude - lastCoordsRef.current.lat,
+        activeProperty.longitude - lastCoordsRef.current.lon
+      ) > 0.00001;
+
+    if (idChanged || coordJump) {
+      map.setView(
+        [activeProperty.latitude, activeProperty.longitude],
+        idChanged ? Math.max(map.getZoom(), 11) : map.getZoom(),
+        { animate: true }
+      );
+      lastCenteredIdRef.current = activeProperty.id;
+      lastCoordsRef.current = { lat: activeProperty.latitude, lon: activeProperty.longitude };
+    }
+  }, [properties, activeProperty.id, activeProperty.latitude, activeProperty.longitude, activeProperty.altitudeM]);
 
   const handleGeocode = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
     setSearching(true);
     setSearchError(null);
+    setSearchOk(null);
     try {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`
-      );
-      if (!res.ok) throw new Error('Falha ao consultar geocodificação Nominatim.');
-      const data = await res.json();
-      if (!Array.isArray(data) || data.length === 0) {
-        setSearchError('Endereço não encontrado no OpenStreetMap/Nominatim.');
+      const result = await geocodeLocation(query);
+      if (!result) {
+        setSearchError(
+          'Local não encontrado ou serviço indisponível offline. Clique no mapa ou digite latitude, longitude e altitude manualmente.'
+        );
       } else {
-        const lat = Number(parseFloat(data[0].lat).toFixed(5));
-        const lng = Number(parseFloat(data[0].lon).toFixed(5));
-        onSelectCoordinates?.(lat, lng);
-        mapRef.current?.setView([lat, lng], 15);
+        onSelectCoordsRef.current?.(result.latitude, result.longitude, result.altitudeM);
+        mapRef.current?.setView([result.latitude, result.longitude], 14);
+        lastCoordsRef.current = { lat: result.latitude, lon: result.longitude };
+        setSearchOk(
+          `Atualizado: ${result.displayName ?? query} — Lat ${result.latitude.toFixed(5)}, Lon ${result.longitude.toFixed(5)}${
+            result.altitudeM !== undefined ? `, Alt ${result.altitudeM} m` : ''
+          }.`
+        );
       }
-    } catch {
-      setSearchError('Serviço de geocodificação indisponível no momento. Clique diretamente no mapa ou informe latitude/longitude.');
     } finally {
       setSearching(false);
     }
@@ -145,7 +204,7 @@ export const GeoMap: React.FC<GeoMapProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar endereço ou município no Brasil (Nominatim)..."
+              placeholder="Buscar endereço ou município no Brasil (ex.: Paraty, RJ)..."
               className="w-full pl-9 pr-3 py-2 rounded-md bg-[#061021] border border-sky-400/20 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400"
             />
           </div>
@@ -179,12 +238,18 @@ export const GeoMap: React.FC<GeoMapProps> = ({
           {searchError}
         </div>
       )}
+      {searchOk && (
+        <div className="text-xs text-emerald-300 bg-emerald-950/50 border border-emerald-500/30 rounded-md px-3 py-2">
+          {searchOk}
+        </div>
+      )}
 
       <div className={`w-full ${heightClass} rounded-lg overflow-hidden border border-sky-400/20 relative`}>
         <div ref={mapElRef} className="w-full h-full z-0" />
       </div>
       <p className="text-[11px] text-slate-400">
-        Clique em qualquer ponto do mapa para ajustar a latitude e longitude do imóvel ativo ({activeProperty.nomeEmpreendimento}).
+        Clique em qualquer ponto do mapa ou arraste o pino laranja para atualizar latitude, longitude e altitude de{' '}
+        <span className="text-slate-200 font-medium">{activeProperty.nomeEmpreendimento}</span>.
       </p>
     </div>
   );

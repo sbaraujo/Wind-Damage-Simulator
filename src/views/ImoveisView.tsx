@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Save, Trash2, CheckCircle2, MapPin } from 'lucide-react';
+import { Plus, Save, Trash2, CheckCircle2, MapPin, LocateFixed, Loader2 } from 'lucide-react';
 import { Opening, Property, StructuralTypology } from '../types/sygma';
 import { BRAZIL_STATES_WIND, MATERIAL_PRESETS, STRUCTURAL_TEMPLATES } from '../engine/brazilWindData';
 import { COMPASS_DIRECTIONS, CompassDirection16, RoughnessCategory } from '../types/sygma';
+import { geocodeLocation } from '../services/geoLookup';
 
 interface ImoveisViewProps {
   properties: Property[];
   activeProperty: Property;
   onSelectProperty: (id: string) => void;
   onSaveProperty: (prop: Property, isNew: boolean) => void;
+  onUpdateProperty?: (prop: Property) => void;
   onDeleteProperty: (id: string) => void;
   onGoToGeo: () => void;
 }
@@ -18,6 +20,7 @@ export const ImoveisView: React.FC<ImoveisViewProps> = ({
   activeProperty,
   onSelectProperty,
   onSaveProperty,
+  onUpdateProperty,
   onDeleteProperty,
   onGoToGeo,
 }) => {
@@ -25,12 +28,77 @@ export const ImoveisView: React.FC<ImoveisViewProps> = ({
   const [tab, setTab] = useState<'identificacao' | 'estrutura' | 'aberturas' | 'conservacao'>('identificacao');
   const [isCreating, setIsCreating] = useState(false);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [geoBusy, setGeoBusy] = useState(false);
+  const [geoMsg, setGeoMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isCreating && activeProperty.id !== form.id) {
       setForm(structuredClone(activeProperty));
+      setGeoMsg(null);
     }
   }, [activeProperty.id, isCreating]);
+
+  // Sincroniza coordenadas/altitude quando atualizadas a partir do mapa (GeoView)
+  useEffect(() => {
+    if (!isCreating && activeProperty.id === form.id) {
+      setForm((prev) => {
+        if (
+          prev.latitude === activeProperty.latitude &&
+          prev.longitude === activeProperty.longitude &&
+          prev.altitudeM === activeProperty.altitudeM
+        ) {
+          return prev;
+        }
+        return {
+          ...prev,
+          latitude: activeProperty.latitude,
+          longitude: activeProperty.longitude,
+          altitudeM: activeProperty.altitudeM,
+        };
+      });
+    }
+  }, [activeProperty.latitude, activeProperty.longitude, activeProperty.altitudeM, activeProperty.id, isCreating]);
+
+  const updateGeoField = (patch: Partial<Pick<Property, 'latitude' | 'longitude' | 'altitudeM'>>) => {
+    setForm((prev) => {
+      const next: Property = {
+        ...prev,
+        ...patch,
+        atualizadoEm: new Date().toISOString(),
+      };
+      // Se já é um imóvel existente, reflete imediatamente no estado global e no mapa
+      if (!isCreating && onUpdateProperty) {
+        onUpdateProperty(next);
+      }
+      return next;
+    });
+  };
+
+  const handleLookupCoords = async () => {
+    const query = [form.municipio, form.estado].filter(Boolean).join(', ');
+    if (!query.trim()) return;
+    setGeoBusy(true);
+    setGeoMsg(null);
+    try {
+      const found = await geocodeLocation(query);
+      if (!found) {
+        setGeoMsg('Busca online indisponível. Digite Lat, Lon e Alt manualmente ou ajuste no mapa.');
+      } else {
+        updateGeoField({
+          latitude: found.latitude,
+          longitude: found.longitude,
+          ...(found.altitudeM !== undefined ? { altitudeM: found.altitudeM } : {}),
+        });
+        setGeoMsg(
+          `Coordenadas atualizadas para ${found.displayName ?? query}${
+            found.altitudeM !== undefined ? ` (Alt ${found.altitudeM} m)` : ''
+          }.`
+        );
+      }
+    } finally {
+      setGeoBusy(false);
+    }
+  };
 
   const loadProp = (p: Property) => {
     setForm(structuredClone(p));
@@ -291,17 +359,89 @@ export const ImoveisView: React.FC<ImoveisViewProps> = ({
                   className="mt-1 w-full px-3 py-2 rounded-md bg-[#050b17] border border-sky-400/20 text-white font-mono tabular-nums"
                 />
               </label>
-              <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-[#050b17] border border-sky-400/15">
-                <div className="font-mono text-[11px] text-slate-300 tabular-nums">
-                  Lat {form.latitude.toFixed(5)} · Lon {form.longitude.toFixed(5)} · Alt {form.altitudeM} m
+              <div className="sm:col-span-2 p-3 rounded-lg bg-[#050b17] border border-sky-400/20 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-sky-300">
+                    Geolocalização (editável e sincronizada com o mapa)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleLookupCoords}
+                      disabled={geoBusy}
+                      className="text-[11px] px-2.5 py-1 rounded bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/30 text-sky-300 flex items-center gap-1 disabled:opacity-60"
+                    >
+                      {geoBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : <LocateFixed className="w-3 h-3" />}
+                      Buscar por {form.municipio || 'município'}/{form.estado}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!isCreating && onUpdateProperty) {
+                          onUpdateProperty({ ...form, atualizadoEm: new Date().toISOString() });
+                        }
+                        onGoToGeo();
+                      }}
+                      className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 font-medium"
+                    >
+                      <MapPin className="w-3.5 h-3.5" /> Ajustar no mapa
+                    </button>
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={onGoToGeo}
-                  className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1"
-                >
-                  <MapPin className="w-3.5 h-3.5" /> Ajustar no mapa
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <label className="text-[11px] text-slate-400">
+                    Latitude (°)
+                    <input
+                      type="number"
+                      step="0.00001"
+                      min={-90}
+                      max={90}
+                      value={form.latitude}
+                      onChange={(e) => {
+                        const v = parseFloat(e.target.value);
+                        if (Number.isFinite(v)) {
+                          updateGeoField({ latitude: Math.max(-90, Math.min(90, Number(v.toFixed(5)))) });
+                        }
+                      }}
+                      className="mt-1 w-full px-2.5 py-1.5 rounded-md bg-[#071224] border border-sky-400/25 text-white font-mono tabular-nums text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] text-slate-400">
+                    Longitude (°)
+                    <input
+                      type="number"
+                      step="0.00001"
+                      min={-180}
+                      max={180}
+                      value={form.longitude}
+                      onChange={(e) => {
+                        const v = parseFloat(e.target.value);
+                        if (Number.isFinite(v)) {
+                          updateGeoField({ longitude: Math.max(-180, Math.min(180, Number(v.toFixed(5)))) });
+                        }
+                      }}
+                      className="mt-1 w-full px-2.5 py-1.5 rounded-md bg-[#071224] border border-sky-400/25 text-white font-mono tabular-nums text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] text-slate-400">
+                    Altitude (m)
+                    <input
+                      type="number"
+                      step="1"
+                      min={-50}
+                      max={6000}
+                      value={form.altitudeM}
+                      onChange={(e) => {
+                        const v = parseFloat(e.target.value);
+                        if (Number.isFinite(v)) {
+                          updateGeoField({ altitudeM: Math.round(v) });
+                        }
+                      }}
+                      className="mt-1 w-full px-2.5 py-1.5 rounded-md bg-[#071224] border border-sky-400/25 text-white font-mono tabular-nums text-xs"
+                    />
+                  </label>
+                </div>
+                {geoMsg && <div className="text-[11px] text-emerald-300">{geoMsg}</div>}
               </div>
             </div>
           )}

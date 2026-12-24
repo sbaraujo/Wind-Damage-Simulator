@@ -288,6 +288,7 @@ export default function App() {
               activeProperty={activeProperty}
               onSelectProperty={(id) => setState((prev) => ({ ...prev, activePropertyId: id }))}
               onSaveProperty={handleSaveProperty}
+              onUpdateProperty={handleUpdateProperty}
               onDeleteProperty={handleDeleteProperty}
               onGoToGeo={() => setSection('georreferenciamento')}
             />
@@ -329,7 +330,20 @@ export default function App() {
             />
           )}
           {section === 'modelagem3d' && (
-            <Modelagem3DView activeProperty={activeProperty} latestSimulation={latestSimulation} />
+            <Modelagem3DView
+              activeProperty={activeProperty}
+              latestSimulation={latestSimulation}
+              activeAnalyst={activeAnalyst}
+              onApplyOptimizedSections={(updated, summary) => {
+                handleUpdateProperty(updated);
+                handleRunSimulation(updated);
+                setState((prev) => ({
+                  ...prev,
+                  ...pushAudit(prev, 'Otimização Metálica 3D', 'Perfis Aplicados', `${updated.nomeEmpreendimento} · ${summary}`),
+                }));
+              }}
+              onRecordReport={handleRecordReport}
+            />
           )}
           {(section === 'calculos' || section === 'simulacao') && (
             <CalculosView
