@@ -1,0 +1,39 @@
+{
+  "name": "SYGMA Wind Damage — Análise de Ventos Extremos",
+  "short_name": "SYGMA Wind",
+  "description": "Plataforma de engenharia para análise de ventos extremos conforme ABNT NBR 6123:2023, simulação 3D, relatórios PDF e operação offline/pendrive.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050b17",
+  "theme_color": "#050b17",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SYGMA Wind Damage",
+  "description": "Plataforma de engenharia para análise de ventos extremos conforme ABNT NBR 6123:2023, modelagem estrutural 3D, georreferenciamento, meteorologia e avaliação de consequências.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

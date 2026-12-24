@@ -1,0 +1,1433 @@
+# PROMPT MESTRE DEFINITIVO – DESENVOLVIMENTO DO SYGMA WIND DAMAGE
+## Extreme Wind, Structural Failure & Consequence Analysis Platform
+
+**Plataforma:** Google AI Studio  
+**Nome do sistema:** SYGMA WIND DAMAGE  
+**Subtítulo:** Extreme Wind & Structural Consequence Analysis  
+**Desenvolvedor:** SYGMA – Engenharia, Tecnologia e Inteligência de Riscos  
+**Idioma principal:** Português do Brasil  
+**Abrangência geográfica:** Todo o território brasileiro  
+**Tipo de aplicação:** Plataforma web profissional, responsiva, com cálculos de engenharia, georreferenciamento, banco meteorológico, modelagem estrutural, simulação 3D, análise de vulnerabilidade e relatórios PDF.
+
+---
+
+# 1. INSTRUÇÃO GERAL AO GOOGLE AI STUDIO
+
+Desenvolva uma aplicação web completa, profissional, modular e funcional denominada **SYGMA WIND DAMAGE**, destinada à análise dos efeitos de ventos extremos sobre edificações comerciais, industriais, logísticas e estruturas semelhantes.
+
+O sistema deverá permitir cadastrar uma edificação, georreferenciar sua localização, caracterizar sua estrutura, selecionar um modelo estrutural parametrizado, obter dados meteorológicos históricos e previsões de vento, executar cálculos conforme normas técnicas, avaliar sua vulnerabilidade estrutural e simular os efeitos de diferentes cenários de vento.
+
+O software deverá ser capaz de representar graficamente a evolução dos danos, deformações e mecanismos de falha, quando tecnicamente suportados pelo modelo de cálculo.
+
+O objetivo é criar uma plataforma integrada de engenharia que reúna funcionalidades inspiradas em:
+
+- RFEM 6 – análise estrutural.
+- RWIND 3 – simulação aerodinâmica de vento.
+- SAP2000 – análise estrutural tridimensional.
+- ANSYS Fluent – CFD.
+- OpenFOAM – simulação computacional de fluidos.
+- Abaqus – análise estrutural não linear.
+- OpenSees – análise dinâmica e não linear.
+- QGIS – georreferenciamento.
+- CesiumJS – visualização geográfica tridimensional.
+- Three.js – visualização e animação estrutural.
+
+**Não desenvolver apenas um protótipo visual.** Implementar funcionalidades reais, com dados persistentes, validações, cálculos identificáveis, rastreabilidade e integração entre os módulos.
+
+Quando uma funcionalidade depender de um motor externo, API, serviço de nuvem ou solver especializado, desenvolver a interface de integração, contratos de dados, adaptadores e indicação explícita de disponibilidade. Não simular resultados reais utilizando números aleatórios ou animações pré-programadas.
+
+# 2. IDENTIDADE VISUAL E INTERFACE
+
+Criar uma interface de engenharia de alto padrão, com identidade visual SYGMA.
+
+Características:
+
+- Fundo azul-marinho, grafite e branco.
+- Elementos de destaque em azul elétrico e laranja.
+- Painéis técnicos organizados.
+- Gráficos científicos.
+- Modelos 3D interativos.
+- Mapas geográficos.
+- Indicadores de desempenho.
+- Tabelas editáveis.
+- Menus laterais.
+- Janelas de configuração.
+- Interface adaptável a computadores e tablets.
+
+Criar uma tela inicial com:
+
+**SYGMA WIND DAMAGE**
+
+Extreme Wind & Structural Consequence Analysis
+
+Painel de indicadores:
+
+1. Imóveis cadastrados.
+2. Estruturas analisadas.
+3. Simulações executadas.
+4. Cenários meteorológicos registrados.
+5. Estruturas com vulnerabilidade elevada.
+6. Relatórios emitidos.
+7. Eventos meteorológicos monitorados.
+
+Criar menu lateral com:
+
+1. Dashboard.
+2. Cadastro de imóveis.
+3. Georreferenciamento.
+4. Analistas de consequências.
+5. Meteorologia.
+6. Histórico de ventos.
+7. Biblioteca de estruturas.
+8. Modelagem 3D.
+9. Cálculos normativos.
+10. Simulação de vento.
+11. Análise estrutural.
+12. Análise de falhas.
+13. Análise de consequências.
+14. Análise probabilística.
+15. Mapas de risco.
+16. Relatórios técnicos.
+17. Banco de eventos históricos.
+18. Configurações.
+19. Auditoria do sistema.
+
+# 3. CADASTRO DE USUÁRIOS E ANALISTAS
+
+Criar cadastro individual de usuários, engenheiros e analistas de consequências.
+
+Campos:
+
+- Nome completo.
+- Empresa.
+- CPF ou identificação profissional, com armazenamento protegido.
+- CREA e UF, quando aplicável.
+- Especialidade.
+- E-mail.
+- Telefone.
+- Endereço profissional.
+- Responsabilidade na análise.
+- Data do cadastro.
+
+Permitir:
+
+- Login e autenticação.
+- Perfis de acesso.
+- Administrador.
+- Engenheiro estrutural.
+- Analista de consequências.
+- Operador.
+- Visualizador.
+
+Registrar quem criou, modificou, executou e aprovou cada simulação.
+
+A emissão de relatórios deverá permitir identificação do responsável técnico, mas nunca atribuir automaticamente responsabilidade profissional ou validar ART sem procedimento próprio.
+
+# 4. CADASTRO E GEORREFERENCIAMENTO DOS IMÓVEIS
+
+Desenvolver formulário completo de cadastro.
+
+## 4.1. Identificação
+
+- Nome do empreendimento.
+- Razão social.
+- Endereço.
+- Município.
+- Estado.
+- CEP.
+- Tipo de atividade.
+- Ano de construção.
+- Área construída.
+- Número de pavimentos.
+- Altura total.
+
+## 4.2. Georreferenciamento
+
+Permitir:
+
+- Digitação de endereço.
+- Inserção de latitude e longitude.
+- Localização automática por geocodificação.
+- Seleção do imóvel no mapa.
+- Ajuste manual do marcador.
+- Importação de coordenadas.
+- Visualização por satélite.
+- Visualização de relevo.
+- Identificação da altitude.
+
+Integrar, conforme disponibilidade e licenciamento:
+
+- OpenStreetMap.
+- Nominatim.
+- Mapbox.
+- CesiumJS.
+- QGIS.
+- PostGIS.
+
+Após identificar o imóvel, exibir:
+
+- Latitude.
+- Longitude.
+- Altitude.
+- Município.
+- Estado.
+- Distância da estação meteorológica.
+- Características topográficas.
+- Rugosidade estimada por setor de direção.
+- Edificações vizinhas.
+- Obstáculos próximos.
+- Exposição geográfica.
+
+Criar mapa interativo com camadas selecionáveis.
+
+# 5. CADASTRO TÉCNICO DA EDIFICAÇÃO
+
+O sistema deverá permitir cadastrar todas as características físicas e estruturais do imóvel.
+
+## 5.1. Geometria
+
+- Comprimento.
+- Largura.
+- Altura dos pilares.
+- Altura da cumeeira.
+- Inclinação da cobertura.
+- Área da cobertura.
+- Área das fachadas.
+- Número de pórticos.
+- Espaçamento entre pórticos.
+- Número de vãos.
+- Altura dos fechamentos.
+
+## 5.2. Tipologia estrutural
+
+Disponibilizar:
+
+- Pórtico metálico.
+- Treliça metálica.
+- Concreto pré-moldado.
+- Concreto moldado no local.
+- Madeira.
+- Estrutura mista.
+- Estrutura espacial.
+- Cobertura independente.
+
+## 5.3. Materiais
+
+Cadastrar:
+
+- Aço estrutural.
+- Concreto.
+- Madeira.
+- Alumínio.
+- Telhas metálicas.
+- Telhas de fibrocimento.
+- Painéis sanduíche.
+- Painéis de fechamento.
+- Materiais de revestimento.
+
+Permitir inserir propriedades mecânicas:
+
+- Módulo de elasticidade.
+- Resistência característica.
+- Limite de escoamento.
+- Resistência à tração.
+- Resistência à compressão.
+- Massa específica.
+- Coeficiente de Poisson.
+
+## 5.4. Elementos estruturais
+
+Cadastrar individualmente:
+
+- Pilares.
+- Vigas.
+- Terças.
+- Treliças.
+- Diagonais.
+- Contraventamentos.
+- Tirantes.
+- Ligações.
+- Chapas de base.
+- Parafusos.
+- Soldas.
+- Ancoragens.
+- Fundações.
+
+Permitir selecionar seções comerciais ou inserir seções personalizadas.
+
+## 5.5. Aberturas
+
+Cadastrar:
+
+- Portas.
+- Portões.
+- Janelas.
+- Lanternins.
+- Exaustores.
+- Venezianas.
+- Aberturas permanentes.
+- Aberturas temporárias.
+
+Permitir informar área, posição, permeabilidade e condição operacional.
+
+As aberturas deverão participar da determinação das pressões internas conforme os critérios normativos aplicáveis.
+
+## 5.6. Conservação
+
+Cadastrar:
+
+- Idade.
+- Corrosão.
+- Deformações existentes.
+- Deterioração.
+- Danos anteriores.
+- Falhas de manutenção.
+- Modificações estruturais.
+- Reforços existentes.
+- Histórico de eventos de vento.
+
+# 6. BIBLIOTECA PARAMÉTRICA DE ESTRUTURAS
+
+Criar uma biblioteca tridimensional de estruturas típicas brasileiras.
+
+Disponibilizar inicialmente:
+
+**Modelo 01 – Galpão metálico de duas águas.**
+
+**Modelo 02 – Galpão metálico de uma água.**
+
+**Modelo 03 – Galpão com cobertura shed.**
+
+**Modelo 04 – Galpão com treliças metálicas.**
+
+**Modelo 05 – Depósito com estrutura pré-moldada.**
+
+**Modelo 06 – Supermercado com grandes vãos.**
+
+**Modelo 07 – Centro de distribuição logístico.**
+
+**Modelo 08 – Galpão industrial com estrutura mista.**
+
+Cada modelo deverá ser editável.
+
+Permitir modificar:
+
+- Vão.
+- Comprimento.
+- Altura.
+- Inclinação.
+- Número de pórticos.
+- Espaçamento entre elementos.
+- Perfis.
+- Materiais.
+- Contraventamentos.
+- Ligações.
+- Cobertura.
+- Fachadas.
+- Aberturas.
+- Fundação.
+
+Criar botão:
+
+**GERAR MODELO ESTRUTURAL 3D**
+
+O modelo deverá ser construído a partir dos parâmetros informados.
+
+Permitir salvar como modelo personalizado para reutilização.
+
+# 7. MOTOR METEOROLÓGICO BRASILEIRO
+
+Desenvolver um módulo específico para caracterização dos ventos no Brasil.
+
+## 7.1. Integrações
+
+Implementar adaptadores para:
+
+- INMET.
+- BDMEP.
+- CPTEC/INPE.
+- NASA POWER.
+- ECMWF ERA5.
+- NOAA.
+- GFS.
+- WRF, quando houver dados disponíveis.
+- APIs comerciais de meteorologia.
+
+Sites de referência:
+
+https://portal.inmet.gov.br/
+
+https://bdmep.inmet.gov.br/
+
+https://power.larc.nasa.gov/
+
+https://cds.climate.copernicus.eu/
+
+https://www.noaa.gov/
+
+As integrações deverão respeitar autenticação, licenciamento, limites de utilização e disponibilidade de cada fonte.
+
+Não inventar dados quando uma API estiver indisponível.
+
+## 7.2. Identificação da estação meteorológica
+
+Com base nas coordenadas do imóvel:
+
+- Identificar estações próximas.
+- Calcular distância.
+- Consultar dados disponíveis.
+- Comparar séries históricas.
+- Informar período de cobertura.
+- Identificar lacunas.
+- Verificar qualidade dos registros.
+- Permitir selecionar estação de referência.
+
+Não considerar automaticamente a estação mais próxima como representativa. A representatividade deverá considerar relevo, altitude, exposição e condições de terreno.
+
+## 7.3. Banco histórico
+
+Criar banco de dados com:
+
+- Estação.
+- Município.
+- Estado.
+- Latitude.
+- Longitude.
+- Altitude.
+- Data.
+- Hora.
+- Velocidade média.
+- Rajada máxima.
+- Direção.
+- Temperatura.
+- Pressão atmosférica.
+- Umidade.
+- Fonte.
+- Unidade.
+- Intervalo de amostragem.
+- Controle de qualidade.
+
+Permitir importar arquivos CSV, XLSX e dados de APIs.
+
+Manter a procedência de cada registro.
+
+Não apresentar uma série de 50 anos quando a fonte possuir somente alguns anos de observações.
+
+## 7.4. Previsão meteorológica
+
+Criar integração com previsões:
+
+- Próximas 24 horas.
+- Próximas 48 horas.
+- Próximos 7 dias.
+- Próximos 10 dias, quando disponíveis.
+
+Exibir:
+
+- Velocidade prevista.
+- Rajadas previstas.
+- Direção.
+- Mudança de direção.
+- Temperatura.
+- Horário.
+- Fonte.
+- Atualização.
+- Incerteza.
+
+Separar visualmente previsão meteorológica de vento normativo e de vento histórico.
+
+## 7.5. Rosa dos ventos
+
+Gerar automaticamente rosa dos ventos com 16 direções.
+
+Apresentar:
+
+- Frequência por direção.
+- Velocidade média.
+- Rajada máxima.
+- Distribuição de velocidades.
+- Direção predominante.
+- Direção de maior solicitação estrutural.
+
+Criar gráficos anuais, mensais e sazonais.
+
+# 8. ESTATÍSTICA DE VENTOS EXTREMOS
+
+Implementar ferramentas estatísticas para:
+
+- Máximos anuais.
+- Peaks Over Threshold.
+- Distribuição Gumbel.
+- Distribuição GEV.
+- Ajuste de parâmetros.
+- Intervalos de confiança.
+- Períodos de retorno.
+- Tendências temporais.
+- Análise de incerteza.
+
+Gerar estimativas para períodos de retorno selecionáveis, como 10, 25, 50, 100 e 200 anos, quando a qualidade e extensão dos dados permitirem.
+
+Não extrapolar séries curtas sem informar a incerteza.
+
+Criar gráfico:
+
+VELOCIDADE DO VENTO × PERÍODO DE RETORNO.
+
+Criar comparação entre:
+
+1. Velocidade histórica.
+2. Velocidade normativa.
+3. Velocidade estatística.
+4. Velocidade prevista.
+
+# 9. MOTOR NORMATIVO
+
+Implementar o motor de cálculo com base nas edições vigentes das normas técnicas.
+
+## 9.1. Referências brasileiras
+
+Priorizar:
+
+- ABNT NBR 6123:2023 – Forças devidas ao vento em edificações, incluindo erratas e emendas vigentes.
+- ABNT NBR 8681 – Ações e segurança nas estruturas.
+- ABNT NBR 8800 – Estruturas de aço e estruturas mistas.
+- ABNT NBR 6118 – Estruturas de concreto.
+- ABNT NBR 14762 – Perfis de aço formados a frio.
+- ABNT NBR 6120 – Ações para o cálculo de estruturas.
+- ABNT NBR 9062 – Estruturas pré-moldadas de concreto.
+- ABNT NBR 7190 – Estruturas de madeira.
+- ABNT NBR 15421 – Ações sísmicas, somente quando aplicável.
+- Demais normas específicas pertinentes ao material e sistema estrutural.
+
+## 9.2. Referências internacionais
+
+Permitir módulos complementares:
+
+- EN 1991-1-4.
+- EN 1990.
+- EN 1993.
+- ASCE/SEI 7.
+- ISO 4354.
+- ISO 2394.
+- ISO 31000.
+- ISO 13822.
+
+Não misturar coeficientes, fatores de segurança ou combinações de normas diferentes sem identificação explícita.
+
+## 9.3. Banco normativo
+
+Criar banco versionado contendo:
+
+- Norma.
+- Edição.
+- Errata.
+- Artigo.
+- Tabela.
+- Equação.
+- Parâmetro.
+- Unidade.
+- Aplicabilidade.
+- Referência.
+- Data de atualização.
+
+As tabelas normativas protegidas por direitos autorais não deverão ser reproduzidas indevidamente. Implementar os parâmetros a partir de fontes autorizadas, com rastreabilidade e validação.
+
+Criar campo:
+
+**NORMA UTILIZADA NA SIMULAÇÃO**
+
+# 10. MOTOR MATEMÁTICO DE CÁLCULO DO VENTO
+
+Implementar o núcleo de engenharia.
+
+## 10.1. Velocidade característica
+
+Implementar a formulação normativa:
+
+Vk = V0 × S1 × S2 × S3
+
+Onde:
+
+V0 = velocidade básica.
+
+S1 = fator topográfico.
+
+S2 = fator de rugosidade, dimensões e altura.
+
+S3 = fator estatístico.
+
+Os parâmetros deverão ser obtidos segundo a norma selecionada e as condições reais do imóvel.
+
+Não utilizar valores genéricos como substitutos automáticos dos parâmetros normativos.
+
+## 10.2. Pressão dinâmica
+
+Implementar:
+
+q = 0,5 × ρ × Vk²
+
+Para referência de densidade do ar de 1,225 kg/m³:
+
+q = 0,613 × Vk²
+
+Exibir:
+
+- Velocidade em m/s.
+- Velocidade em km/h.
+- Pressão em Pa.
+- Pressão em kPa.
+
+## 10.3. Coeficientes aerodinâmicos
+
+Implementar os coeficientes de:
+
+- Pressão externa.
+- Pressão interna.
+- Forma.
+- Força.
+- Arrasto.
+- Levantamento.
+- Momento.
+
+Considerar:
+
+- Geometria.
+- Inclinação.
+- Altura.
+- Direção.
+- Aberturas.
+- Relações dimensionais.
+- Condições de vizinhança.
+
+## 10.4. Pressões
+
+Calcular pressões externas e internas.
+
+Utilizar convenções de sinais consistentes.
+
+Determinar a pressão líquida sobre cada superfície.
+
+Representar:
+
+- Fachada frontal.
+- Fachada posterior.
+- Fachadas laterais.
+- Cobertura.
+- Beirais.
+- Lanternins.
+- Aberturas.
+
+## 10.5. Forças
+
+Calcular:
+
+F = p × A
+
+Determinar:
+
+- Forças horizontais.
+- Forças verticais.
+- Forças de levantamento.
+- Forças de arrasto.
+- Momentos.
+- Reações de apoio.
+- Distribuição de cargas.
+
+Considerar áreas tributárias e transferência correta das cargas aos elementos estruturais.
+
+## 10.6. Tombamento e estabilidade
+
+Criar verificações de:
+
+- Momento solicitante.
+- Momento estabilizante.
+- Deslizamento.
+- Arrancamento.
+- Reações de fundação.
+- Capacidade de ancoragem.
+- Estabilidade global.
+
+Não utilizar apenas a comparação simplificada de momentos como verificação completa de segurança. Considerar as combinações e resistências aplicáveis.
+
+# 11. MOTOR DE ANÁLISE ESTRUTURAL
+
+Desenvolver uma camada de análise estrutural tridimensional.
+
+## 11.1. Primeira etapa
+
+Implementar análise linear estática.
+
+Calcular:
+
+- Deslocamentos.
+- Reações.
+- Esforços normais.
+- Momentos fletores.
+- Esforços cortantes.
+- Tensões.
+- Índices de utilização.
+- Diagramas de esforços.
+
+Equação de referência:
+
+[K] × {u} = {F}
+
+## 11.2. Segunda etapa
+
+Implementar:
+
+- Não linearidade geométrica.
+- Não linearidade física.
+- Efeitos de segunda ordem.
+- Flambagem.
+- Instabilidade local.
+- Instabilidade global.
+- Ligações semirrígidas.
+- Redistribuição de esforços.
+
+## 11.3. Terceira etapa
+
+Preparar integração com:
+
+- OpenSees.
+- CalculiX.
+- Code_Aster.
+- Abaqus.
+- LS-DYNA.
+
+Permitir execução em backend Python, com NumPy, SciPy e solver estrutural especializado.
+
+Não declarar que um cálculo foi executado por FEM quando apenas tiver sido calculada uma aproximação simplificada.
+
+# 12. VERIFICAÇÃO DOS COMPONENTES
+
+Criar verificação individualizada dos elementos.
+
+| Elemento | Verificações |
+|---|---|
+| Telhas | Arrancamento e ruptura |
+| Parafusos | Tração, cisalhamento e arrancamento |
+| Terças | Flexão, torção e flambagem |
+| Treliças | Flambagem e resistência das barras |
+| Vigas | Flexão, cisalhamento e estabilidade |
+| Pilares | Flexocompressão e flambagem |
+| Contraventamentos | Resistência e estabilidade |
+| Ligações | Parafusos, soldas e chapas |
+| Bases | Pressões e ancoragens |
+| Fundações | Tombamento, deslizamento e arrancamento |
+
+Criar tabela de resultados:
+
+- Elemento.
+- Solicitação.
+- Resistência.
+- Índice de utilização.
+- Critério aplicável.
+- Estado de verificação.
+- Identificação da fonte.
+- Observações.
+
+Classificar os componentes como:
+
+- Conforme.
+- Próximo do limite.
+- Não conforme.
+- Não avaliado.
+
+A classificação deverá derivar dos critérios de cálculo e não de limites arbitrários.
+
+# 13. ANÁLISE DE DANOS E COLAPSO PROGRESSIVO
+
+Criar módulo específico de avaliação de mecanismos de falha.
+
+Permitir investigar:
+
+- Desprendimento de cobertura.
+- Ruptura de fixações.
+- Falha de terças.
+- Ruptura de ligações.
+- Flambagem de pilares.
+- Falha de contraventamentos.
+- Instabilidade de pórticos.
+- Arrancamento de ancoragens.
+- Perda de estabilidade global.
+- Colapso parcial.
+- Colapso progressivo.
+
+Implementar níveis:
+
+D0 – Sem dano identificado.
+
+D1 – Dano leve.
+
+D2 – Dano moderado.
+
+D3 – Dano severo.
+
+D4 – Instabilidade localizada ou global.
+
+D5 – Colapso parcial.
+
+D6 – Colapso global.
+
+A classificação deve estar associada a critérios físicos e estruturais documentados.
+
+A análise avançada deverá contemplar:
+
+- Grandes deslocamentos.
+- Não linearidade.
+- Perda de rigidez.
+- Falha de elementos.
+- Contato.
+- Redistribuição dinâmica.
+- Critérios de fratura, quando disponíveis.
+
+A simulação de colapso deverá depender de cálculo estrutural efetivo e não de uma animação visual que simplesmente derrube a edificação.
+
+Se o solver não suportar determinado mecanismo, identificar explicitamente a limitação.
+
+# 14. SIMULAÇÃO DE VENTO POR DIREÇÃO
+
+Criar painel com 16 direções cardeais e colaterais.
+
+Permitir executar casos separados para:
+
+N, NNE, NE, ENE, E, ESE, SE, SSE, S, SSO, SO, OSO, O, ONO, NO e NNO.
+
+Cada cenário deverá:
+
+1. Aplicar a direção correspondente.
+2. Identificar as superfícies expostas.
+3. Calcular coeficientes.
+4. Calcular pressões.
+5. Calcular esforços.
+6. Verificar os componentes.
+7. Avaliar estabilidade.
+8. Armazenar resultados.
+
+Criar botão:
+
+**EXECUTAR ANÁLISE DE TODAS AS DIREÇÕES**
+
+Gerar envoltória de esforços e identificar as direções críticas.
+
+# 15. SIMULAÇÃO CFD
+
+Preparar integração com OpenFOAM como motor CFD principal de código aberto.
+
+Criar adaptadores para:
+
+- OpenFOAM.
+- ANSYS Fluent.
+- RWIND.
+- Outros motores compatíveis.
+
+A simulação deverá permitir:
+
+- Importação de geometria.
+- Definição do domínio computacional.
+- Condições de contorno.
+- Velocidade de entrada.
+- Perfil vertical.
+- Rugosidade.
+- Turbulência.
+- Obstáculos.
+- Edificações vizinhas.
+- Malha computacional.
+- Modelos de turbulência.
+- Critérios de convergência.
+
+Resultados:
+
+- Linhas de corrente.
+- Campos de velocidade.
+- Campos de pressão.
+- Distribuição de pressão na cobertura.
+- Regiões de recirculação.
+- Efeitos de obstáculos.
+- Coeficientes aerodinâmicos.
+
+Criar interface de importação dos campos de pressão para o modelo estrutural.
+
+Não substituir automaticamente os coeficientes normativos por resultados CFD sem justificar e validar a metodologia.
+
+# 16. SIMULAÇÃO 3D INTERATIVA
+
+Utilizar Three.js ou React Three Fiber.
+
+Para mapas e terreno, integrar CesiumJS.
+
+Para resultados científicos, considerar VTK.js.
+
+A tela 3D deverá mostrar:
+
+- Modelo estrutural completo.
+- Pilares.
+- Vigas.
+- Terças.
+- Treliças.
+- Cobertura.
+- Fachadas.
+- Ligações.
+- Fundações.
+- Aberturas.
+- Edificações vizinhas.
+
+Permitir:
+
+- Rotação.
+- Zoom.
+- Pan.
+- Seleção de elementos.
+- Ocultação de camadas.
+- Visualização por pavimento ou componente.
+- Cortes.
+- Transparência.
+- Explosão de componentes.
+- Visualização de eixos.
+- Medição de distâncias.
+- Consulta de propriedades.
+
+Criar visualizações:
+
+1. Geometria original.
+2. Pressão do vento.
+3. Sucção.
+4. Tensões.
+5. Deslocamentos.
+6. Índices de utilização.
+7. Componentes críticos.
+8. Estados de dano.
+9. Configuração após falha.
+10. Comparação antes e depois.
+
+Criar animação temporal vinculada aos resultados calculados.
+
+Permitir controlar a velocidade de reprodução e visualizar a evolução da resposta.
+
+A animação deverá preservar a escala física ou indicar claramente quando houver amplificação visual dos deslocamentos.
+
+# 17. ANÁLISE DE CONSEQUÊNCIAS
+
+Desenvolver módulo completo de consequências.
+
+## 17.1. Ocupação
+
+Permitir cadastrar:
+
+- Funcionários.
+- Clientes.
+- Visitantes.
+- Terceirizados.
+- Turnos.
+- Horários.
+- Densidade de ocupação.
+- Setores de permanência.
+- Áreas de risco.
+
+## 17.2. Patrimônio
+
+Cadastrar:
+
+- Valor do imóvel.
+- Valor dos equipamentos.
+- Estoques.
+- Instalações.
+- Sistemas elétricos.
+- Sistemas de incêndio.
+- Infraestrutura.
+- Valor de reposição.
+
+## 17.3. Consequências operacionais
+
+Calcular ou estimar:
+
+- Interrupção de atividade.
+- Tempo de recuperação.
+- Perda de produção.
+- Perda de faturamento.
+- Custo de reconstrução.
+- Custos indiretos.
+
+## 17.4. Consequências humanas
+
+Permitir análise de:
+
+- Exposição de ocupantes.
+- Áreas potencialmente atingidas.
+- Vulnerabilidade das áreas.
+- Tempo de evacuação.
+- Rotas de fuga.
+- População potencialmente exposta.
+
+Não produzir estimativas automáticas de fatalidades sem metodologia validada e dados adequados de vulnerabilidade.
+
+# 18. ANÁLISE PROBABILÍSTICA E MONTE CARLO
+
+Implementar análise de incertezas.
+
+Permitir variar:
+
+- Velocidade do vento.
+- Direção.
+- Pressão interna.
+- Resistência dos materiais.
+- Resistência das ligações.
+- Condições de conservação.
+- Características das fundações.
+- Parâmetros meteorológicos.
+
+Implementar:
+
+- Simulação Monte Carlo.
+- Análise de sensibilidade.
+- Distribuições probabilísticas.
+- Curvas de fragilidade.
+- Probabilidade de excedência.
+- Probabilidade de estados de dano.
+
+Criar curvas:
+
+- Velocidade × probabilidade de dano.
+- Velocidade × probabilidade de falha.
+- Período de retorno × perdas.
+- Direção × vulnerabilidade.
+
+Diferenciar probabilidade anual de ocorrência de vento de probabilidade condicional de falha da estrutura.
+
+# 19. MAPAS REGIONAIS DE RISCO
+
+Criar mapa nacional do Brasil.
+
+Permitir filtrar por:
+
+- Estado.
+- Município.
+- Região.
+- Tipologia estrutural.
+- Tipo de ocupação.
+- Período de retorno.
+- Velocidade histórica.
+- Vulnerabilidade.
+- Exposição.
+
+Criar mapas temáticos de:
+
+- Velocidades básicas normativas.
+- Registros históricos.
+- Rajadas extremas.
+- Exposição regional.
+- Densidade de edificações cadastradas.
+- Vulnerabilidade estrutural.
+- Perdas potenciais.
+
+Não produzir mapas de risco com resolução ou precisão superior àquela permitida pelos dados disponíveis.
+
+# 20. GRÁFICOS E PAINÉIS TÉCNICOS
+
+Utilizar Plotly ou biblioteca equivalente.
+
+Criar obrigatoriamente:
+
+1. Rosa dos ventos.
+2. Velocidade máxima por ano.
+3. Distribuição de rajadas.
+4. Velocidade versus período de retorno.
+5. Pressão dinâmica versus velocidade.
+6. Pressão versus altura.
+7. Pressão externa por fachada.
+8. Pressão interna.
+9. Distribuição de sucção na cobertura.
+10. Diagramas de esforço normal.
+11. Diagramas de momento fletor.
+12. Diagramas de cortante.
+13. Deslocamentos.
+14. Índices de utilização.
+15. Capacidade versus demanda.
+16. Direção versus solicitação máxima.
+17. Velocidade versus estado de dano.
+18. Curvas de fragilidade.
+19. Probabilidade de falha.
+20. Perda econômica estimada.
+
+Todos os gráficos deverão ter:
+
+- Título.
+- Unidades.
+- Legenda.
+- Fonte.
+- Parâmetros utilizados.
+- Possibilidade de exportação PNG, SVG e CSV.
+
+# 21. RELATÓRIO TÉCNICO AUTOMÁTICO EM PDF
+
+Implementar geração de relatório profissional com ReportLab ou WeasyPrint.
+
+Criar capa:
+
+SYGMA WIND DAMAGE
+
+RELATÓRIO DE ANÁLISE DE AÇÕES DO VENTO E CONSEQUÊNCIAS ESTRUTURAIS
+
+Conteúdo:
+
+1. Identificação do empreendimento.
+2. Identificação do analista.
+3. Localização geográfica.
+4. Caracterização meteorológica.
+5. Fontes de dados.
+6. Histórico de vento.
+7. Velocidades de referência.
+8. Caracterização estrutural.
+9. Modelo tridimensional.
+10. Normas aplicadas.
+11. Metodologia de cálculo.
+12. Coeficientes aerodinâmicos.
+13. Pressões e forças.
+14. Resultados estruturais.
+15. Verificações dos componentes.
+16. Direções críticas.
+17. Análise de falhas.
+18. Análise de consequências.
+19. Análise probabilística.
+20. Gráficos.
+21. Imagens 3D.
+22. Mapa de localização.
+23. Incertezas.
+24. Limitações.
+25. Recomendações.
+26. Conclusão.
+27. Responsabilidade técnica.
+28. Referências.
+
+Incluir:
+
+- Numeração de páginas.
+- Índice.
+- Cabeçalho e rodapé.
+- Logotipo SYGMA.
+- Data e hora.
+- Código único do relatório.
+- Versão do software.
+- Versão do motor de cálculo.
+- Versão das normas.
+- Assinatura do analista, quando aplicável.
+
+Criar botões:
+
+GERAR RELATÓRIO COMPLETO PDF
+
+GERAR RELATÓRIO EXECUTIVO PDF
+
+EXPORTAR RESULTADOS EXCEL
+
+EXPORTAR DADOS CSV
+
+# 22. ARQUITETURA TECNOLÓGICA
+
+Desenvolver aplicação modular.
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Three.js.
+- React Three Fiber.
+- Plotly.
+- CesiumJS ou Mapbox.
+
+Backend:
+
+- Python.
+- FastAPI.
+- NumPy.
+- SciPy.
+- Pandas.
+- Pydantic.
+- ReportLab.
+
+Motores:
+
+- OpenSees.
+- CalculiX.
+- OpenFOAM.
+- Integração preparada com Abaqus e LS-DYNA.
+
+Banco de dados:
+
+- PostgreSQL.
+- PostGIS.
+
+Processamento:
+
+- CPU multicore.
+- Processamento assíncrono.
+- Filas de tarefas.
+- GPU quando compatível com o solver.
+- Armazenamento de resultados.
+
+Criar arquitetura preparada para hospedagem em nuvem.
+
+Não colocar credenciais de APIs diretamente no código frontend.
+
+Criar arquivos de configuração de ambiente.
+
+# 23. BANCO DE DADOS
+
+Criar entidades relacionadas para:
+
+- Usuários.
+- Analistas.
+- Empresas.
+- Imóveis.
+- Localizações.
+- Estruturas.
+- Componentes.
+- Materiais.
+- Seções.
+- Fundações.
+- Aberturas.
+- Estações meteorológicas.
+- Registros históricos.
+- Previsões.
+- Normas.
+- Coeficientes.
+- Cenários de vento.
+- Simulações.
+- Resultados.
+- Falhas.
+- Consequências.
+- Relatórios.
+- Auditorias.
+
+Implementar relacionamentos, identificadores únicos e versionamento.
+
+Cada simulação deverá manter uma fotografia imutável dos dados utilizados, das hipóteses, das normas e das versões dos motores de cálculo.
+
+# 24. SEGURANÇA, AUDITORIA E RASTREABILIDADE
+
+Implementar:
+
+- Autenticação.
+- Controle de permissões.
+- Criptografia de informações sensíveis.
+- Backup.
+- Histórico de alterações.
+- Logs de execução.
+- Registro de erros.
+- Controle de versões.
+- Rastreabilidade de cálculos.
+- Identificação de fontes meteorológicas.
+- Registro de parâmetros de entrada.
+
+Cada resultado deverá poder ser reproduzido a partir de seus dados e versões originais.
+
+# 25. VALIDAÇÃO E CONTROLE DE QUALIDADE
+
+Criar módulo específico de validação.
+
+Casos de referência:
+
+1. Galpão fechado.
+2. Galpão com abertura dominante.
+3. Cobertura de duas águas.
+4. Cobertura de uma água.
+5. Estrutura com treliças.
+6. Estrutura pré-moldada.
+7. Estrutura com contraventamentos.
+8. Estrutura com falha localizada.
+9. Estrutura com efeitos de segunda ordem.
+10. Estrutura submetida a vento de diferentes direções.
+
+Comparar resultados com:
+
+- Cálculos independentes.
+- Exemplos técnicos publicados.
+- Resultados de RFEM.
+- Resultados de SAP2000.
+- Resultados de Robot Structural Analysis.
+- Resultados de OpenSees.
+- Ensaios de túnel de vento, quando disponíveis.
+- Casos reais documentados.
+
+Implementar testes automatizados para as fórmulas, unidades, conversões e equilíbrio estrutural.
+
+Não declarar validação integral com base apenas em comparação visual.
+
+Criar indicador de maturidade:
+
+- Protótipo.
+- Cálculo preliminar.
+- Verificação numérica.
+- Validado em casos de referência.
+- Validado experimentalmente.
+
+# 26. FUNCIONALIDADES DE USABILIDADE
+
+Criar:
+
+- Salvamento automático.
+- Duplicação de cenários.
+- Comparação de simulações.
+- Histórico.
+- Pesquisa de imóveis.
+- Filtros.
+- Importação e exportação.
+- Assistente de preenchimento.
+- Validação de campos.
+- Mensagens de erro claras.
+- Ajuda contextual.
+- Unidades configuráveis.
+- Sistema de notificações.
+
+Criar botão principal:
+
+**NOVA ANÁLISE DE VENTO**
+
+Fluxo:
+
+1. Selecionar imóvel.
+2. Georreferenciar.
+3. Caracterizar estrutura.
+4. Selecionar modelo.
+5. Consultar meteorologia.
+6. Selecionar norma.
+7. Definir cenário.
+8. Executar cálculo.
+9. Visualizar resultados.
+10. Analisar consequências.
+11. Emitir relatório.
+
+# 27. REGRAS IMPORTANTES DE ENGENHARIA
+
+Estas regras são obrigatórias:
+
+1. Não inventar dados meteorológicos.
+2. Não inventar coeficientes normativos.
+3. Não utilizar valores genéricos sem identificação.
+4. Não misturar critérios normativos de diferentes países.
+5. Não confundir velocidade média, rajada e velocidade de referência normativa.
+6. Não utilizar previsão meteorológica como substituta da velocidade básica normativa.
+7. Não considerar automaticamente a maior rajada registrada como vento de projeto.
+8. Não determinar colapso global por um único índice de tensão.
+9. Não utilizar H/100 ou H/200 como critério universal de colapso.
+10. Não considerar o momento de tombamento como única verificação de estabilidade.
+11. Considerar as ligações e fundações.
+12. Considerar pressões internas e externas.
+13. Considerar diferentes direções.
+14. Identificar hipóteses simplificadoras.
+15. Identificar dados ausentes.
+16. Identificar incertezas.
+17. Separar resultados normativos de resultados CFD.
+18. Separar análises preliminares de análises avançadas.
+19. Não apresentar animações como resultados físicos quando não forem calculadas.
+20. Não emitir conclusões de segurança estrutural sem validação adequada e revisão profissional.
+
+# 28. ESTRATÉGIA DE IMPLEMENTAÇÃO
+
+Desenvolver em etapas, preservando a arquitetura e os módulos anteriores.
+
+ETAPA 1:
+Interface, cadastro, autenticação, imóveis e georreferenciamento.
+
+ETAPA 2:
+Banco meteorológico, APIs, séries históricas e rosa dos ventos.
+
+ETAPA 3:
+Biblioteca paramétrica e geração 3D.
+
+ETAPA 4:
+Motor normativo NBR 6123 e cálculos de pressão e forças.
+
+ETAPA 5:
+Motor estrutural e verificações de resistência.
+
+ETAPA 6:
+Integração CFD.
+
+ETAPA 7:
+Análise não linear e mecanismos de falha.
+
+ETAPA 8:
+Análise de consequências e Monte Carlo.
+
+ETAPA 9:
+Relatórios PDF, gráficos e mapas.
+
+ETAPA 10:
+Validação completa, auditoria e otimização.
+
+Implementar primeiro uma versão funcional do fluxo completo, com pelo menos um modelo de galpão metálico de duas águas, cálculo normativo verificável, visualização 3D, gráficos e relatório PDF.
+
+Depois expandir as funcionalidades sem quebrar os módulos existentes.
+
+# 29. CRITÉRIOS DE ACEITAÇÃO DO SISTEMA
+
+O projeto somente deverá ser considerado funcional quando for possível:
+
+1. Cadastrar um imóvel.
+2. Localizá-lo no mapa.
+3. Obter dados meteorológicos disponíveis.
+4. Consultar histórico de ventos.
+5. Selecionar uma estrutura.
+6. Modificar suas dimensões.
+7. Gerar modelo 3D.
+8. Definir materiais e seções.
+9. Executar cálculos de vento.
+10. Avaliar pressões externas e internas.
+11. Calcular forças.
+12. Verificar elementos estruturais.
+13. Comparar direções.
+14. Identificar componentes críticos.
+15. Visualizar resultados 3D.
+16. Executar análise de consequências.
+17. Gerar gráficos.
+18. Emitir relatório PDF.
+19. Salvar e recuperar simulações.
+20. Reproduzir os cálculos com os mesmos dados e versões.
+
+# 30. PRIMEIRA ENTREGA OBRIGATÓRIA
+
+Comece efetivamente a construir o sistema.
+
+Não responda somente com uma descrição da arquitetura ou com um plano de desenvolvimento.
+
+Entregue a primeira versão executável contendo:
+
+- Dashboard.
+- Cadastro de analista.
+- Cadastro de imóvel.
+- Georreferenciamento.
+- Cadastro técnico da estrutura.
+- Biblioteca inicial com três modelos de edificações.
+- Galpão metálico de duas águas.
+- Supermercado com grandes vãos.
+- Depósito pré-moldado.
+- Motor inicial de cálculo de vento.
+- Implementação identificada das equações normativas disponíveis.
+- Seleção de 16 direções.
+- Cálculo de pressão e forças.
+- Verificação estrutural preliminar.
+- Modelo 3D interativo.
+- Gráficos.
+- Banco de dados.
+- Relatório PDF.
+- Histórico de simulações.
+
+Para funcionalidades ainda não implementadas, criar módulos de integração preparados, indicando claramente seu estado.
+
+Entregar o projeto organizado em arquivos e componentes reutilizáveis, com instruções de instalação, execução, configuração e implantação.
+
+Não substituir funcionalidades reais por botões decorativos.
+
+Não utilizar resultados fictícios como se fossem resultados de engenharia.
+
+**RESULTADO ESPERADO:**
+
+Uma plataforma profissional de engenharia, denominada SYGMA WIND DAMAGE, que permita analisar o comportamento de galpões, supermercados, depósitos e estruturas semelhantes submetidos a ventos extremos em diferentes regiões do Brasil, integrando meteorologia, normas técnicas, cálculos estruturais, CFD, vulnerabilidade, mecanismos de falha, consequências e visualização tridimensional.
+
+A prioridade absoluta é a confiabilidade dos cálculos, a rastreabilidade dos resultados e a integração funcional entre todos os módulos.
+
+**DESENVOLVA O SISTEMA, IMPLEMENTE OS MÓDULOS, TESTE AS FUNCIONALIDADES E APRESENTE A PRIMEIRA VERSÃO EXECUTÁVEL.**
